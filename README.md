@@ -7,6 +7,6 @@ with PlatformIO, connected to ESP RainMaker.
 - Multisensor: DHT11, LDR brightness, SSD1306 OLED.
 
 Based on Chapter 9 of Developing IoT Projects with ESP32, 2nd Edition,
-adapted for this hardware.
+adapted for this hardware. https://github.com/PacktPublishing/Developing-IoT-Projects-with-ESP32-2nd-edition/tree/main/ch9
 
 Status: in development.
