@@ -246,7 +246,7 @@ dependencies:
       require: private
       version: '>=5.1'
     source:
-      registry_url: https://components.espressif.com
+      registry_url: https://components.espressif.com/
       type: service
     version: 1.2.0
   espressif/rmaker_console:
@@ -312,6 +312,7 @@ dependencies:
 direct_dependencies:
 - espressif/esp_rainmaker
 - espressif/rmaker_app_network
-manifest_hash: 5902547d916db93bacdecf5a9900eb96c932a5c3a1675d8d04ffa2e09e9db60b
+- espressif/rmaker_common_events
+manifest_hash: 1cfe503228387a4c7455b8362a163d1eadffebbd47c5e334bb5db208ecaabfaa
 target: esp32
 version: 3.0.0
