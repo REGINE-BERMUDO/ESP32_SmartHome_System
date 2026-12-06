@@ -37,7 +37,20 @@ namespace app
             return err;
         }
 
-        ESP_LOGI(TAG, "RainMaker event handlers registered");
+                ESP_LOGI(TAG, "RainMaker event handlers registered");
+
+        // Create the node. Time sync is needed later for schedules.
+        esp_rmaker_config_t config{};
+        config.enable_time_sync = true;
+
+        m_node = esp_rmaker_node_init(&config, m_node_name.c_str(), m_node_type.c_str());
+        if (m_node == nullptr)
+        {
+            ESP_LOGE(TAG, "esp_rmaker_node_init failed");
+            return ESP_FAIL;
+        }
+
+        ESP_LOGI(TAG, "Node '%s' created", m_node_name.c_str());
         return ESP_OK;
     }
 
