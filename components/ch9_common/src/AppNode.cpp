@@ -102,6 +102,30 @@ namespace app
         }
 
         ESP_LOGI(TAG, "Device '%s' added to node", m_device_name.c_str());
+
+        // Remote reboot and Wi-Fi reset from the phone app.
+        esp_rmaker_system_serv_config_t system_config{};
+        system_config.flags = SYSTEM_SERV_FLAG_REBOOT | SYSTEM_SERV_FLAG_WIFI_RESET;
+        system_config.reboot_seconds = 2;
+        system_config.reset_seconds = 2;
+        system_config.reset_reboot_seconds = 2;
+
+        err = esp_rmaker_system_service_enable(&system_config);
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "System service enable failed: %s", esp_err_to_name(err));
+            return err;
+        }
+
+        // Lets the phone app set the device timezone (needed for schedules).
+        err = esp_rmaker_timezone_service_enable();
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Timezone service enable failed: %s", esp_err_to_name(err));
+            return err;
+        }
+
+        ESP_LOGI(TAG, "System and timezone services enabled");
         return ESP_OK;
     }
 
