@@ -1,6 +1,7 @@
 idf_component_register(
     SRCS
         "src/AppDriver.cpp"
+        "src/AppNode.cpp"
     INCLUDE_DIRS
         "include"
     REQUIRES
