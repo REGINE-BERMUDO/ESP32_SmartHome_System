@@ -22,6 +22,10 @@ namespace app
 
         // Registers for RainMaker events and creates the RainMaker node.
         esp_err_t init();
+        
+        // Starts the RainMaker agent. Call after init(), and before
+        // AppDriver::start() (the Wi-Fi connection).
+        esp_err_t start();
 
 
         // True while the MQTT connection to RainMaker is up.

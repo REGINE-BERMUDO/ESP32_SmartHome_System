@@ -127,8 +127,28 @@ namespace app
 
         ESP_LOGI(TAG, "System and timezone services enabled");
         return ESP_OK;
+        
     }
 
+        esp_err_t AppNode::start()
+    {
+        if (m_node == nullptr)
+        {
+            ESP_LOGE(TAG, "start() called before init()");
+            return ESP_ERR_INVALID_STATE;
+        }
+
+        esp_err_t err = esp_rmaker_start();
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "esp_rmaker_start failed: %s", esp_err_to_name(err));
+            return err;
+        }
+
+        ESP_LOGI(TAG, "RainMaker agent started");
+        return ESP_OK;
+    }
+    
     void AppNode::eventHandler(void *arg, esp_event_base_t event_base,
                                int32_t event_id, void *event_data)
     {
