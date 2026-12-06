@@ -28,8 +28,13 @@ namespace app
         bool isConnected() const { return m_connected.load(); }
 
     protected:
+        // Board-specific classes override this to add their own
+        // parameters (for example the plug's power switch).
+        virtual esp_err_t defineDevice(esp_rmaker_device_t *device);
+
         esp_rmaker_node_t *m_node = nullptr;
-        
+        esp_rmaker_device_t *m_device = nullptr;
+
     private:
         static void eventHandler(void *arg, esp_event_base_t event_base,
                                  int32_t event_id, void *event_data);

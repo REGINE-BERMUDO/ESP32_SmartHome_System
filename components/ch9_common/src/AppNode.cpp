@@ -3,6 +3,7 @@
 #include "esp_log.h"
 #include "esp_rmaker_core.h"
 #include "esp_rmaker_common_events.h"
+#include "esp_rmaker_standard_params.h"
 
 namespace app
 {
@@ -16,7 +17,12 @@ namespace app
           m_device_type(device_type ? device_type : "")
     {
     }
-
+        esp_err_t AppNode::defineDevice(esp_rmaker_device_t *device)
+    {
+        // The base class adds nothing extra.
+        (void)device;
+        return ESP_OK;
+    }
     esp_err_t AppNode::init()
     {
         // Register before the node exists, so no early event is missed.
@@ -51,6 +57,51 @@ namespace app
         }
 
         ESP_LOGI(TAG, "Node '%s' created", m_node_name.c_str());
+
+        // Create the device. 'this' is passed as private data so that
+        // later callbacks can find this object again.
+        m_device = esp_rmaker_device_create(
+            m_device_name.c_str(),
+            m_device_type.empty() ? nullptr : m_device_type.c_str(),
+            this);
+        if (m_device == nullptr)
+        {
+            ESP_LOGE(TAG, "esp_rmaker_device_create failed");
+            return ESP_FAIL;
+        }
+
+        // Every device shows its name in the phone app.
+        esp_rmaker_param_t *name_param = esp_rmaker_name_param_create(
+            ESP_RMAKER_DEF_NAME_PARAM, m_device_name.c_str());
+        if (name_param == nullptr)
+        {
+            ESP_LOGE(TAG, "Name parameter creation failed");
+            return ESP_FAIL;
+        }
+
+        err = esp_rmaker_device_add_param(m_device, name_param);
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Add name parameter failed: %s", esp_err_to_name(err));
+            return err;
+        }
+
+        // Let the board-specific class add its own parameters.
+        err = defineDevice(m_device);
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "defineDevice failed: %s", esp_err_to_name(err));
+            return err;
+        }
+
+        err = esp_rmaker_node_add_device(m_node, m_device);
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Add device to node failed: %s", esp_err_to_name(err));
+            return err;
+        }
+
+        ESP_LOGI(TAG, "Device '%s' added to node", m_device_name.c_str());
         return ESP_OK;
     }
 
