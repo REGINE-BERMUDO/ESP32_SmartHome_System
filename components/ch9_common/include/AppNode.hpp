@@ -3,10 +3,12 @@
 #include <atomic>
 #include <string>
 
+#include "esp_err.h"
+#include "esp_event.h"
+
 namespace app
 {
     // Common RainMaker node used by both boards.
-    // This first version only stores the names; RainMaker is added later.
     class AppNode
     {
     public:
@@ -14,15 +16,20 @@ namespace app
                 const char *device_name, const char *device_type);
         virtual ~AppNode() = default;
 
-        // Later steps give RainMaker a pointer to this object,
-        // so copying it must not be allowed.
         AppNode(const AppNode &) = delete;
         AppNode &operator=(const AppNode &) = delete;
+
+        //registers for RainMaker events
+        esp_err_t init();
+
 
         // True while the MQTT connection to RainMaker is up.
         bool isConnected() const { return m_connected.load(); }
 
     private:
+        static void eventHandler(void *arg, esp_event_base_t event_base,
+                                 int32_t event_id, void *event_data);
+                                 
         std::string m_node_name;
         std::string m_node_type;
         std::string m_device_name;
