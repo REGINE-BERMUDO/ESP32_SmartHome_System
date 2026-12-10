@@ -2,6 +2,7 @@
 #include "AppDriver.hpp"
 #include "AppNode.hpp"
 #include "driver/gpio.h"
+#include "esp_wifi.h"
 #include "esp_rmaker_standard_types.h"
 #include "esp_rmaker_standard_params.h"
 
@@ -77,6 +78,8 @@ ESP_ERROR_CHECK(gpio_set_direction(GPIO_NUM_26, GPIO_MODE_OUTPUT));
 
     app::AppDriver driver;
     driver.init();
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
+    ESP_LOGI(TAG, "Wi-Fi power saving disabled");
 
         esp_err_t err = app_node.init();
     if (err != ESP_OK)
