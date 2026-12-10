@@ -25,5 +25,22 @@ extern "C" void app_main(void)
         return;
     }
 
-    ESP_LOGI(TAG, "Node initialized (not started yet)");
+        // Start the RainMaker agent first, then the Wi-Fi connection.
+    // driver.start() blocks until Wi-Fi is connected. On the first boot
+    // it runs BLE provisioning and prints a QR code in the serial monitor.
+    err = app_node.start();
+    if (err != ESP_OK)
+    {
+        ESP_LOGE(TAG, "Node start failed: %s", esp_err_to_name(err));
+        return;
+    }
+
+    err = driver.start();
+    if (err != ESP_OK)
+    {
+        ESP_LOGE(TAG, "Network start failed: %s", esp_err_to_name(err));
+        return;
+    }
+
+    ESP_LOGI(TAG, "Smart Plug connected");
 }
