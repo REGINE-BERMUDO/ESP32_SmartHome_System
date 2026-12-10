@@ -1,6 +1,9 @@
 #include "esp_log.h"
 #include "AppDriver.hpp"
 #include "AppNode.hpp"
+#include "driver/gpio.h"
+#include "esp_rmaker_standard_types.h"
+#include "esp_rmaker_standard_params.h"
 
 static const char *TAG = "smart_plug";
 
@@ -8,12 +11,69 @@ namespace
 {
     // RainMaker keeps a pointer to this object, so it must stay alive
     // after app_main() returns. That is why it is not a local variable.
-    app::AppNode app_node("Smart Plug Node", "Smart Plug", "Plug", nullptr);
+   class PlugNode : public app::AppNode
+{
+public:
+    PlugNode()
+        : AppNode("Smart Plug Node", "Smart Plug",
+                  "Plug", ESP_RMAKER_DEVICE_PLUG)
+    {
+    }
+
+protected:
+    esp_err_t defineDevice(esp_rmaker_device_t *device) override
+    {
+        m_power = esp_rmaker_power_param_create("Power", false);
+
+        if (m_power == nullptr)
+            return ESP_FAIL;
+
+        ESP_ERROR_CHECK(esp_rmaker_device_add_param(device, m_power));
+        ESP_ERROR_CHECK(esp_rmaker_device_assign_primary_param(device, m_power));
+
+        return esp_rmaker_device_add_cb(device, writeCallback, nullptr);
+    }
+
+private:
+    esp_rmaker_param_t *m_power = nullptr;
+
+    static esp_err_t writeCallback(
+        const esp_rmaker_device_t *device,
+        const esp_rmaker_param_t *param,
+        const esp_rmaker_param_val_t val,
+        void *priv_data,
+        esp_rmaker_write_ctx_t *ctx)
+    {
+        auto *self = static_cast<PlugNode *>(
+            static_cast<app::AppNode *>(priv_data));
+
+        if (param != self->m_power)
+            return ESP_ERR_NOT_SUPPORTED;
+
+        bool power = val.val.b;
+
+        esp_err_t err = gpio_set_level(GPIO_NUM_26, power ? 1 : 0);
+
+        if (err != ESP_OK)
+            return err;
+
+        ESP_LOGI(TAG, "Plug: %s", power ? "ON" : "OFF");
+
+        return esp_rmaker_param_update_and_report(param, val);
+    }
+};
+
+PlugNode app_node;
 }
 
 extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "Smart Plug firmware starting");
+
+    // Temporary GPIO test
+ESP_ERROR_CHECK(gpio_reset_pin(GPIO_NUM_26));
+ESP_ERROR_CHECK(gpio_set_level(GPIO_NUM_26, 0));
+ESP_ERROR_CHECK(gpio_set_direction(GPIO_NUM_26, GPIO_MODE_OUTPUT));
 
     app::AppDriver driver;
     driver.init();
