@@ -8,6 +8,7 @@
 #include "esp_rmaker_schedule.h"
 #include "esp_rmaker_time_sync.h"
 #include "esp_rmaker_scenes.h"
+#include "esp_rmaker_ota.h"
 
 static const char *TAG = "smart_plug";
 
@@ -113,6 +114,15 @@ extern "C" void app_main(void)
         }
 
         ESP_LOGI(TAG, "RainMaker scenes enabled");
+
+        // Enable native topic-based OTA before starting RainMaker.
+        err = esp_rmaker_ota_enable_default();
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "OTA enable failed: %s", esp_err_to_name(err));
+            return;
+        }
+        ESP_LOGI(TAG, "RainMaker OTA enabled");
 
         // Start the RainMaker agent first, then the Wi-Fi connection.
     // driver.start() blocks until Wi-Fi is connected. On the first boot
