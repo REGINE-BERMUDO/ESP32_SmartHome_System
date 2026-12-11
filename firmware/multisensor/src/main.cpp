@@ -17,6 +17,7 @@ static const char *TAG = "multisensor";
 static ssd1306_handle_t oled = nullptr;
 
 static SemaphoreHandle_t oledMutex = nullptr;
+static SemaphoreHandle_t cloudMutex = nullptr;
 
 static float oledTemperature = 0;
 static float oledHumidity = 0;
@@ -161,6 +162,7 @@ static void ldrISR(void *arg)
         portYIELD_FROM_ISR();
 }
 
+static void reportLight(int level);
 static void ldrTask(void *arg)
 {
     int previousLevel = -1;
@@ -179,6 +181,7 @@ static void ldrTask(void *arg)
             ESP_LOGI(TAG, "Light status: %s",
                         level == 0 ? "BRIGHT" : "DARK");
             previousLevel = level;
+            reportLight(level);
         }
         if (oled != nullptr && oledMutex != nullptr)
         {
@@ -252,27 +255,58 @@ namespace
         {
         }
     void reportClimate(float temperature, float humidity)
-    {
-        if (!isConnected())
+{
+    if (!isConnected())
         return;
 
-        esp_err_t err = esp_rmaker_param_update(
-            m_temperature, esp_rmaker_float(temperature));
+    esp_err_t err = esp_rmaker_param_update(
+        m_temperature, esp_rmaker_float(temperature));
 
-        if (err == ESP_OK)
-            err = esp_rmaker_param_update(
-                m_humidity, esp_rmaker_float(humidity));
+    if (err == ESP_OK)
+        err = esp_rmaker_param_update(
+            m_humidity, esp_rmaker_float(humidity));
 
-        if (err == ESP_OK)
-            err = esp_rmaker_report_updated_params();
+    if (err == ESP_OK && m_lightLevel >= 0)
+    {
+        err = esp_rmaker_param_update(
+            m_light,
+            esp_rmaker_str(
+                m_lightLevel == 0 ? "BRIGHT" : "DARK"));
+    }
 
-        if (err == ESP_OK)
-        {
-            ESP_LOGI(TAG, "Climate readings reported to RainMaker");
-        }
+    if (err == ESP_OK)
+        err = esp_rmaker_report_updated_params();
+
+    if (err == ESP_OK)
+    {
+        ESP_LOGI(TAG, "Climate readings reported to RainMaker");
+    }
     else
+    {
+        ESP_LOGW(TAG, "Climate report failed: %s",
+                 esp_err_to_name(err));
+    }
+}
+
+    void reportLightStatus(int level)
+    {
+        m_lightLevel = level;
+
+        if (!isConnected())
+            return;
+
+        esp_err_t err = esp_rmaker_param_update_and_report(
+            m_light,
+            esp_rmaker_str(level == 0 ? "BRIGHT" : "DARK"));
+
+        if (err == ESP_OK)
         {
-            ESP_LOGW(TAG, "Climate report failed: %s",
+            ESP_LOGI(TAG, "Light status reported to RainMaker: %s",
+                 level == 0 ? "BRIGHT" : "DARK");
+        }
+        else
+        {
+            ESP_LOGW(TAG, "Light report failed: %s",
                  esp_err_to_name(err));
         }
     }
@@ -330,9 +364,23 @@ namespace
         esp_rmaker_param_t *m_temperature = nullptr;
         esp_rmaker_param_t *m_humidity = nullptr;
         esp_rmaker_param_t *m_light = nullptr;
+        int m_lightLevel = -1;
     };
 
     MultisensorNode app_node;
+}
+
+static void reportLight(int level)
+{
+    if (cloudMutex == nullptr)
+        return;
+
+    if (xSemaphoreTake(cloudMutex, portMAX_DELAY) == pdTRUE)
+    {
+        app_node.reportLightStatus(level);
+
+        xSemaphoreGive(cloudMutex);
+    }
 }
 
 static void reportDHT(float temperature, float humidity)
@@ -354,7 +402,13 @@ static void reportDHT(float temperature, float humidity)
         lastReport = now;
         attempted = true;
 
-        app_node.reportClimate(temperature, humidity);
+        if (cloudMutex != nullptr &&
+            xSemaphoreTake(cloudMutex, portMAX_DELAY) == pdTRUE)
+        {
+            app_node.reportClimate(temperature, humidity);
+
+            xSemaphoreGive(cloudMutex);
+        }
     }
 }
 
@@ -363,6 +417,13 @@ extern "C" void app_main(void)
     ESP_LOGI(TAG, "Multisensor firmware starting");
 
     initOLED();
+
+    cloudMutex = xSemaphoreCreateMutex();
+
+    if (cloudMutex == nullptr)
+    {
+        ESP_LOGE(TAG, "Failed to create cloud mutex");
+    }
 
     app::AppDriver driver;
     driver.init();
