@@ -7,6 +7,7 @@
 #include "esp_rmaker_standard_params.h"
 #include "esp_rmaker_schedule.h"
 #include "esp_rmaker_time_sync.h"
+#include "esp_rmaker_scenes.h"
 
 static const char *TAG = "smart_plug";
 
@@ -101,6 +102,17 @@ extern "C" void app_main(void)
         }
 
         ESP_LOGI(TAG, "RainMaker scheduling enabled");
+
+        err = esp_rmaker_scenes_enable();
+
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Scenes enable failed: %s",
+                    esp_err_to_name(err));
+            return;
+        }
+
+        ESP_LOGI(TAG, "RainMaker scenes enabled");
 
         // Start the RainMaker agent first, then the Wi-Fi connection.
     // driver.start() blocks until Wi-Fi is connected. On the first boot
