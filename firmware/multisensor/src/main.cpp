@@ -3,10 +3,56 @@
 #include "AppNode.hpp"
 #include "dht.h"
 #include "driver/gpio.h"
+#include "driver/i2c_master.h"
+#include "ssd1306.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 static const char *TAG = "multisensor";
+
+static ssd1306_handle_t oled = nullptr;
+
+static void initOLED()
+{
+    i2c_master_bus_config_t config{};
+
+    config.i2c_port = I2C_NUM_0;
+    config.sda_io_num = GPIO_NUM_21;
+    config.scl_io_num = GPIO_NUM_22;
+    config.clk_source = I2C_CLK_SRC_DEFAULT;
+    config.glitch_ignore_cnt = 7;
+    config.flags.enable_internal_pullup = true;
+
+    i2c_master_bus_handle_t bus = nullptr;
+
+    ESP_ERROR_CHECK(i2c_new_master_bus(&config, &bus));
+
+    ssd1306_config_t oledConfig{};
+
+    oledConfig.bus = SSD1306_I2C;
+    oledConfig.width = 128;
+    oledConfig.height = 64;
+    oledConfig.iface.i2c.port = I2C_NUM_0;
+    oledConfig.iface.i2c.addr = 0x3C;
+    oledConfig.iface.i2c.rst_gpio = GPIO_NUM_NC;
+
+    esp_err_t err = ssd1306_new_i2c(&oledConfig, &oled);
+
+    if (err != ESP_OK)
+    {
+        ESP_LOGE(TAG, "OLED initialization failed: %s",
+             esp_err_to_name(err));
+        oled = nullptr;
+        return;
+    }
+
+    ESP_ERROR_CHECK(ssd1306_clear(oled));
+    ESP_ERROR_CHECK(ssd1306_draw_text(
+        oled, 0, 0, "Hello ESP32!", true));
+    ESP_ERROR_CHECK(ssd1306_display(oled));
+
+    ESP_LOGI(TAG, "OLED initialized");
+}
 
 static TaskHandle_t ldrTaskHandle = nullptr;
 
@@ -82,6 +128,8 @@ namespace
 extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "Multisensor firmware starting");
+
+    initOLED();
 
     app::AppDriver driver;
     driver.init();

@@ -2,5 +2,5 @@ idf_component_register(
     SRCS
         "main.cpp"
     REQUIRES
-        ch9_common esp_driver_gpio
+        ch9_common esp_driver_gpio esp_driver_i2c
 )

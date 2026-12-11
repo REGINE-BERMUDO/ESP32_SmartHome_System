@@ -1,4 +1,19 @@
 dependencies:
+  chill-sam/ssd1306:
+    component_hash: 6be33faa92d913d198ef61f70d58708c4cebd5c93e74cf3e2a43446877cf04f6
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.3'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32
+    - esp32s2
+    - esp32s3
+    - esp32c3
+    version: 1.1.2
   esp-idf-lib/dht:
     component_hash: 257e0d75dc0cc7d274f64860ea389c815cfc056997e74454ac8a815d16008c10
     dependencies: []
@@ -317,10 +332,11 @@ dependencies:
       type: idf
     version: 6.1.0
 direct_dependencies:
+- chill-sam/ssd1306
 - esp-idf-lib/dht
 - espressif/esp_rainmaker
 - espressif/rmaker_app_network
 - espressif/rmaker_common_events
-manifest_hash: 8596c8490a144caa201bb1b48ba39e8ab24ebe9b04f667df5eeffda58104c801
+manifest_hash: 0a574ea7c88c129a6f1f996fae99579f1f594bce3086b365c593635540174be6
 target: esp32
 version: 3.0.0
