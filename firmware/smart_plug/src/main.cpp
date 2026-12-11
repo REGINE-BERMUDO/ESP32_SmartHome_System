@@ -6,6 +6,7 @@
 #include "esp_rmaker_standard_types.h"
 #include "esp_rmaker_standard_params.h"
 #include "esp_rmaker_schedule.h"
+#include "esp_rmaker_time_sync.h"
 
 static const char *TAG = "smart_plug";
 
@@ -72,13 +73,14 @@ extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "Smart Plug firmware starting");
 
-    // Temporary GPIO test
-ESP_ERROR_CHECK(gpio_reset_pin(GPIO_NUM_26));
-ESP_ERROR_CHECK(gpio_set_level(GPIO_NUM_26, 1));
-ESP_ERROR_CHECK(gpio_set_direction(GPIO_NUM_26, GPIO_MODE_OUTPUT));
+    ESP_ERROR_CHECK(gpio_reset_pin(GPIO_NUM_26));
+    ESP_ERROR_CHECK(gpio_set_level(GPIO_NUM_26, 1));
+    ESP_ERROR_CHECK(gpio_set_direction(GPIO_NUM_26, GPIO_MODE_OUTPUT));
 
     app::AppDriver driver;
     driver.init();
+    ESP_ERROR_CHECK(esp_rmaker_time_set_timezone("Asia/Manila"));
+    ESP_LOGI(TAG, "Timezone configured: Asia/Manila");
     ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
     ESP_LOGI(TAG, "Wi-Fi power saving disabled");
 
@@ -98,7 +100,7 @@ ESP_ERROR_CHECK(gpio_set_direction(GPIO_NUM_26, GPIO_MODE_OUTPUT));
                 return;
         }
 
-ESP_LOGI(TAG, "RainMaker scheduling enabled");
+        ESP_LOGI(TAG, "RainMaker scheduling enabled");
 
         // Start the RainMaker agent first, then the Wi-Fi connection.
     // driver.start() blocks until Wi-Fi is connected. On the first boot
