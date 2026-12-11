@@ -6,4 +6,6 @@ list(APPEND EXTRA_COMPONENT_DIRS
     "${CMAKE_CURRENT_LIST_DIR}/../../components/ch9_common"
 )
 
+# Keep the project name stable for RainMaker OTA image checks.
+set(PROJECT_VER "1.0.0")
 project(multisensor)
