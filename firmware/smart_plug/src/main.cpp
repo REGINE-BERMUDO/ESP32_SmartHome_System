@@ -5,6 +5,7 @@
 #include "esp_wifi.h"
 #include "esp_rmaker_standard_types.h"
 #include "esp_rmaker_standard_params.h"
+#include "esp_rmaker_schedule.h"
 
 static const char *TAG = "smart_plug";
 
@@ -82,11 +83,22 @@ ESP_ERROR_CHECK(gpio_set_direction(GPIO_NUM_26, GPIO_MODE_OUTPUT));
     ESP_LOGI(TAG, "Wi-Fi power saving disabled");
 
         esp_err_t err = app_node.init();
-    if (err != ESP_OK)
-    {
-        ESP_LOGE(TAG, "Node init failed: %s", esp_err_to_name(err));
-        return;
-    }
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Node init failed: %s", esp_err_to_name(err));
+            return;
+        }
+
+        err = esp_rmaker_schedule_enable();
+
+        if (err != ESP_OK)
+        {
+            ESP_LOGE(TAG, "Schedule enable failed: %s",
+                esp_err_to_name(err));
+                return;
+        }
+
+ESP_LOGI(TAG, "RainMaker scheduling enabled");
 
         // Start the RainMaker agent first, then the Wi-Fi connection.
     // driver.start() blocks until Wi-Fi is connected. On the first boot
