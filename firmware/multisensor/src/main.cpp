@@ -233,8 +233,11 @@ static void sensorTask(void *arg)
         }
         else
         {
-            ESP_LOGW(TAG, "Invalid DHT11 reading: %s",
-                    esp_err_to_name(err));
+            if (err != ESP_OK)
+                ESP_LOGW(TAG, "DHT11 read failed: %s", esp_err_to_name(err));
+            else
+                ESP_LOGW(TAG, "DHT11 reading outside accepted range: %.1f C, %.1f%%",
+                         temperature, humidity);
         }
 
         vTaskDelay(pdMS_TO_TICKS(3000));
@@ -279,11 +282,11 @@ namespace
 
     if (err == ESP_OK)
     {
-        ESP_LOGI(TAG, "Climate readings reported to RainMaker");
+        ESP_LOGI(TAG, "Climate report requested (cloud delivery unconfirmed)");
     }
     else
     {
-        ESP_LOGW(TAG, "Climate report failed: %s",
+        ESP_LOGW(TAG, "Climate parameter update/report API failed: %s",
                  esp_err_to_name(err));
     }
 }
@@ -301,12 +304,12 @@ namespace
 
         if (err == ESP_OK)
         {
-            ESP_LOGI(TAG, "Light status reported to RainMaker: %s",
+            ESP_LOGI(TAG, "Light report requested (cloud delivery unconfirmed): %s",
                  level == 0 ? "BRIGHT" : "DARK");
         }
         else
         {
-            ESP_LOGW(TAG, "Light report failed: %s",
+            ESP_LOGW(TAG, "Light parameter update/report API failed: %s",
                  esp_err_to_name(err));
         }
     }
