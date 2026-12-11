@@ -428,6 +428,9 @@ extern "C" void app_main(void)
     app::AppDriver driver;
     driver.init();
     ESP_ERROR_CHECK(app_node.init());
+    // Register OTA before starting the RainMaker agent.
+    ESP_ERROR_CHECK(esp_rmaker_ota_enable_default());
+    ESP_LOGI(TAG, "RainMaker OTA enabled");
     ESP_ERROR_CHECK(app_node.start());
     ESP_ERROR_CHECK(driver.start());
 
