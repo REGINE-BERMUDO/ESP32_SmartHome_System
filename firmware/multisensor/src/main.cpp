@@ -1,6 +1,8 @@
 #include "esp_log.h"
 #include "AppDriver.hpp"
 #include "AppNode.hpp"
+#include "esp_rmaker_core.h"
+#include "esp_rmaker_standard_types.h"
 #include "dht.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
@@ -192,6 +194,7 @@ static void ldrTask(void *arg)
     }
 }
 
+static void reportDHT(float temperature, float humidity);
 static void sensorTask(void *arg)
 {
     float humidity = 0;
@@ -209,6 +212,8 @@ static void sensorTask(void *arg)
         {
             ESP_LOGI(TAG, "Temperature: %.1f C | Humidity: %.1f%%",
                      temperature, humidity);
+            reportDHT(temperature, humidity);
+            
             if (oled != nullptr && oledMutex != nullptr)
             {
                 if (xSemaphoreTake(oledMutex, portMAX_DELAY) == pdTRUE)
@@ -235,11 +240,122 @@ static void sensorTask(void *arg)
 
 namespace
 {
-    app::AppNode app_node(
-        "Multisensor Node",
-        "Multisensor",
-        "Multisensor",
-        nullptr);
+    class MultisensorNode : public app::AppNode
+    {
+    public:
+        MultisensorNode()
+            : AppNode(
+                "Multisensor Node",
+                "Multisensor",
+                "Multisensor",
+                nullptr)
+        {
+        }
+    void reportClimate(float temperature, float humidity)
+    {
+        if (!isConnected())
+        return;
+
+        esp_err_t err = esp_rmaker_param_update(
+            m_temperature, esp_rmaker_float(temperature));
+
+        if (err == ESP_OK)
+            err = esp_rmaker_param_update(
+                m_humidity, esp_rmaker_float(humidity));
+
+        if (err == ESP_OK)
+            err = esp_rmaker_report_updated_params();
+
+        if (err == ESP_OK)
+        {
+            ESP_LOGI(TAG, "Climate readings reported to RainMaker");
+        }
+    else
+        {
+            ESP_LOGW(TAG, "Climate report failed: %s",
+                 esp_err_to_name(err));
+        }
+    }
+    protected:
+        esp_err_t defineDevice(
+            esp_rmaker_device_t *device) override
+        {
+            m_temperature = esp_rmaker_param_create(
+                "Temperature",
+                ESP_RMAKER_PARAM_TEMPERATURE,
+                esp_rmaker_float(-1.0f),
+                PROP_FLAG_READ);
+
+            m_humidity = esp_rmaker_param_create(
+                "Humidity",
+                "esp.param.humidity",
+                esp_rmaker_float(-1.0f),
+                PROP_FLAG_READ);
+
+            m_light = esp_rmaker_param_create(
+                "Light Status",
+                nullptr,
+                esp_rmaker_str("WAITING"),
+                PROP_FLAG_READ);
+
+            if (!m_temperature || !m_humidity || !m_light)
+            {
+                return ESP_ERR_NO_MEM;
+            }
+
+            ESP_ERROR_CHECK(esp_rmaker_param_add_ui_type(
+                m_temperature, ESP_RMAKER_UI_TEXT));
+
+            ESP_ERROR_CHECK(esp_rmaker_param_add_ui_type(
+                m_humidity, ESP_RMAKER_UI_TEXT));
+
+            ESP_ERROR_CHECK(esp_rmaker_param_add_ui_type(
+                m_light, ESP_RMAKER_UI_TEXT));
+
+            ESP_ERROR_CHECK(esp_rmaker_device_add_param(
+                device, m_temperature));
+
+            ESP_ERROR_CHECK(esp_rmaker_device_add_param(
+                device, m_humidity));
+
+            ESP_ERROR_CHECK(esp_rmaker_device_add_param(
+                device, m_light));
+
+            ESP_LOGI(TAG, "Sensor parameters registered");
+
+            return ESP_OK;
+        }
+
+    private:
+        esp_rmaker_param_t *m_temperature = nullptr;
+        esp_rmaker_param_t *m_humidity = nullptr;
+        esp_rmaker_param_t *m_light = nullptr;
+    };
+
+    MultisensorNode app_node;
+}
+
+static void reportDHT(float temperature, float humidity)
+{
+    static TickType_t lastReport = 0;
+    static bool attempted = false;
+
+    if (!app_node.isConnected())
+    {
+        attempted = false;
+        return;
+    }
+
+    TickType_t now = xTaskGetTickCount();
+
+    if (!attempted ||
+        (now - lastReport) >= pdMS_TO_TICKS(6000))
+    {
+        lastReport = now;
+        attempted = true;
+
+        app_node.reportClimate(temperature, humidity);
+    }
 }
 
 extern "C" void app_main(void)
