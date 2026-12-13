@@ -1,7 +1,6 @@
 #include "esp_log.h"
 #include "AppDriver.hpp"
 #include "AppNode.hpp"
-#include "Relay.hpp"
 #include "driver/gpio.h"
 #include "esp_wifi.h"
 #include "esp_rmaker_standard_types.h"
@@ -58,7 +57,7 @@ private:
 
         bool power = val.val.b;
 
-        esp_err_t err = gpio_set_level(GPIO_NUM_26, relayLevel(power));
+        esp_err_t err = gpio_set_level(GPIO_NUM_26, power ? 0 : 1);
 
         if (err != ESP_OK)
             return err;
@@ -77,7 +76,7 @@ extern "C" void app_main(void)
     ESP_LOGI(TAG, "Smart Plug firmware starting");
 
     ESP_ERROR_CHECK(gpio_reset_pin(GPIO_NUM_26));
-    ESP_ERROR_CHECK(gpio_set_level(GPIO_NUM_26, relayLevel(false)));
+    ESP_ERROR_CHECK(gpio_set_level(GPIO_NUM_26, 1));
     ESP_ERROR_CHECK(gpio_set_direction(GPIO_NUM_26, GPIO_MODE_OUTPUT));
 
     app::AppDriver driver;
