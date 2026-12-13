@@ -421,7 +421,6 @@ See [troubleshooting](docs/troubleshooting.md) for provisioning, scheduling, fir
 
 - **Firmware foundation** — Vedat Ozan Öner, [*Developing IoT Projects with ESP32*, second edition, Chapter 9](https://github.com/PacktPublishing/Developing-IoT-Projects-with-ESP32-2nd-edition/tree/main/ch9). This project adapts the shared node design for the two DevKit V1 boards.
 - **Platform documentation** — [ESP RainMaker](https://docs.rainmaker.espressif.com/), [ESP-IDF FreeRTOS](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html) and [ESP32 GPIO](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html).
-- **Documentation** — BCA152 Laboratory Activity 1 provided the project documentation and portfolio outline. [ESP32 Smart Home](https://github.com/REGINE-BERMUDO/ESP32_Smart_Home) provided the layout and silver-house artwork. See the [artwork credits](docs/assets/README.md).
 
 ---
 
