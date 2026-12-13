@@ -278,12 +278,14 @@ PlatformIO reported RAM usage at build time. The remaining slot space uses the a
 
 ### Unit testing
 
+The Unity suites and Cppcheck settings are preserved on `test/static-analysis-and-unit-testing`. Run the test and analysis commands below from a checkout of that branch. The results here predate the revert on `main`.
+
 Both Unity 2.6.1 suites compiled and linked on December 13, 2026. PlatformIO reported `SKIPPED` because the builds omitted upload and execution. **Zero of nine Unity cases ran on a board.**
 
 | Suite | Cases | Expected behavior |
 | --- | ---: | --- |
-| [Multisensor](firmware/multisensor/test/test_climate/test_main.cpp) | 7 | [`validClimate`](firmware/multisensor/include/Climate.hpp) accepts 0–50 °C and 20–90% RH inclusive. The cases cover a typical reading, both limits and four out-of-range inputs. |
-| [Smart Plug](firmware/smart_plug/test/test_relay/test_main.cpp) | 2 | [`relayLevel`](firmware/smart_plug/include/Relay.hpp) returns 0 for ON and 1 for OFF. |
+| [Multisensor](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/multisensor/test/test_climate/test_main.cpp) | 7 | [`validClimate`](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/multisensor/include/Climate.hpp) accepts 0–50 °C and 20–90% RH inclusive. The cases cover a typical reading, both limits and four out-of-range inputs. |
+| [Smart Plug](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/smart_plug/test/test_relay/test_main.cpp) | 2 | [`relayLevel`](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/smart_plug/include/Relay.hpp) returns 0 for ON and 1 for OFF. |
 
 <details>
 <summary><strong>Rebuild the test suites or run them on hardware</strong></summary>
@@ -302,11 +304,13 @@ pio test -d firmware/multisensor
 pio test -d firmware/smart_plug
 ```
 
-The [unit test record](docs/unit_testing.md) lists every input and expected result, along with the separate compile-time checks.
+The [unit test record](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/docs/unit_testing.md) lists every input and expected result, along with the separate compile-time checks.
 
 </details>
 
 ### Static code analysis
+
+Use the `test/static-analysis-and-unit-testing` branch to reproduce these checks.
 
 Both Cppcheck 2.11 scans on `920f0ea` passed. Each scan covered its application’s `main.cpp` and the shared `AppDriver.cpp` and `AppNode.cpp`. Both reported the same low-severity suggestion.
 
@@ -314,7 +318,7 @@ Both Cppcheck 2.11 scans on `920f0ea` passed. Each scan covered its application�
 | --- | --- | --- |
 | `constVariablePointer` · Low | [AppNode.cpp, line 74](components/ch9_common/src/AppNode.cpp#L74) | The function checks `name_param` for null and passes it to a RainMaker API that accepts a pointer to const. Declaring the pointed-to value const would express that intent. The suggestion remains open. |
 
-The [earlier scan](docs/static_analysis.md) recorded zero findings at `f157069`. Its notes also explain why both projects exclude package headers with `check_skip_packages = yes`. Cppcheck could not parse the Xtensa GCC header `bits/c++config.h`. Excluding it limits visibility into package definitions.
+The [earlier scan](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/docs/static_analysis.md) recorded zero findings at `f157069`. Its notes also explain why both projects exclude package headers with `check_skip_packages = yes`. Cppcheck could not parse the Xtensa GCC header `bits/c++config.h`. Excluding it limits visibility into package definitions.
 
 ```powershell
 pio check -d firmware/multisensor -v
@@ -349,7 +353,7 @@ The next hardware checks cover startup with the relay off, reconnect behavior, a
 | --- | --- | --- |
 | A light signal can flicker near its threshold. | Wait for 100 ms without another edge before sampling GPIO34. | Short pulses disappear. A noisy signal can delay a decision. |
 | A light change can occur while MQTT is offline. | Cache the level and include it in the next valid connected climate report. | Repeated DHT11 failures can delay synchronization. |
-| The relay uses inverted logic. | Use the same `relayLevel` function during startup and power writes. | A correct GPIO value alone cannot establish that the contacts moved. |
+| The relay uses inverted logic. | Set GPIO26 HIGH at startup and drive it LOW for ON commands. | A correct GPIO value alone cannot establish that the contacts moved. |
 | A successful report request can still leave the app stale. | Log that the firmware requested a report and compare both devices’ logs with the app. | Verifying one automation requires observations at multiple points. |
 
 ### Limitations
@@ -377,13 +381,9 @@ ESP32_SmartHome_System/
 │   └── src/
 ├── firmware/
 │   ├── multisensor/             DHT11, LDR, OLED and RainMaker reports
-│   │   ├── include/Climate.hpp
-│   │   ├── src/main.cpp
-│   │   └── test/test_climate/
+│   │   └── src/main.cpp
 │   └── smart_plug/              Relay, schedules and scenes
-│       ├── include/Relay.hpp
-│       ├── src/main.cpp
-│       └── test/test_relay/
+│       └── src/main.cpp
 ├── docs/                        Setup guides, test records and artwork
 └── README.md
 ```
