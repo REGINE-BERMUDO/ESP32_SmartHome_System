@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="402" viewBox="0 0 1000 402" role="img" aria-labelledby="title description">
+  <title id="title">ESP32 low-voltage connections</title>
+  <desc id="description">The Multisensor uses GPIO17 for the DHT11, GPIO34 for the LDR and GPIO21 and GPIO22 for the OLED. The Smart Plug drives relay input IN1 on GPIO26. The two boards have no signal wire between them.</desc>
+  <defs>
+    <linearGradient id="panel" x2="0" y2="1">
+      <stop stop-color="#222"/><stop offset="1" stop-color="#0b0b0b"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="1" y2="1">
+      <stop stop-color="#eee"/><stop offset=".5" stop-color="#aaa"/><stop offset="1" stop-color="#fafafa"/>
+    </linearGradient>
+    <g id="board">
+      <rect width="144" height="255" rx="12" fill="#121212" stroke="#999"/>
+      <path d="M26 0v18h14V6h14v12h14V6h14v12h14V6h14v12h8" fill="none" stroke="#777" stroke-width="2"/>
+      <rect x="14" y="30" width="116" height="44" rx="4" fill="url(#metal)"/>
+      <text x="72" y="59" text-anchor="middle" font-size="21" font-weight="bold" fill="#191919">ESP32</text>
+      <path d="M15 88V237" stroke="#777" stroke-width="6" stroke-dasharray="6 7"/>
+      <rect x="55" y="240" width="34" height="18" rx="3" fill="#777"/>
+    </g>
+    <circle id="port" r="4" fill="#fff"/>
+  </defs>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#fafafa">
+    <rect width="1000" height="402" rx="18" fill="url(#panel)"/>
+    <path d="M500 26V376" stroke="#494949"/>
+    <g font-size="23" font-weight="bold">
+      <text x="30" y="41">Multisensor</text>
+      <text x="530" y="41">Smart Plug</text>
+    </g>
+    <g font-size="15" fill="#ccc" text-anchor="end">
+      <text x="469" y="40">ESP32 DevKit V1</text>
+      <text x="969" y="40">ESP32 DevKit V1</text>
+    </g>
+    <use href="#board" x="30" y="68"/>
+    <use href="#board" x="530" y="68"/>
+    <g fill="#1e1e1e" stroke="#7b7b7b">
+      <rect x="274" y="79" width="196" height="59" rx="8"/>
+      <rect x="274" y="153" width="196" height="59" rx="8"/>
+      <rect x="274" y="227" width="196" height="96" rx="8"/>
+      <rect x="774" y="68" width="196" height="255" rx="10"/>
+    </g>
+    <g fill="none" stroke="#ddd" stroke-width="2">
+      <path d="M174 168H209V109H274 M174 206H238V183H274 M174 244H274 M174 282H274"/>
+      <path d="M674 168H774 M674 206H716V236H774 M716 206H774 M674 268H774 M674 300H774"/>
+    </g>
+    <g>
+      <use href="#port" x="174" y="168"/><use href="#port" x="274" y="109"/>
+      <use href="#port" x="174" y="206"/><use href="#port" x="274" y="183"/>
+      <use href="#port" x="174" y="244"/><use href="#port" x="274" y="244"/>
+      <use href="#port" x="174" y="282"/><use href="#port" x="274" y="282"/>
+      <use href="#port" x="674" y="168"/><use href="#port" x="774" y="168"/>
+      <use href="#port" x="674" y="206"/><use href="#port" x="774" y="206"/>
+      <use href="#port" x="716" y="206"/><use href="#port" x="774" y="236"/>
+      <use href="#port" x="674" y="268"/><use href="#port" x="774" y="268"/>
+      <use href="#port" x="674" y="300"/><use href="#port" x="774" y="300"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="17">
+      <g text-anchor="end">
+        <text x="157" y="174">GPIO17</text><text x="157" y="212">GPIO34</text>
+        <text x="157" y="250">GPIO21</text><text x="157" y="288">GPIO22</text>
+        <text x="657" y="174">GPIO26</text><text x="657" y="212">3V3</text>
+        <text x="657" y="274">VIN (5 V)</text><text x="657" y="306">GND</text>
+      </g>
+      <text x="290" y="115">DATA</text><text x="290" y="189">DO</text>
+      <text x="290" y="250">SDA</text><text x="290" y="288">SCL</text>
+      <text x="791" y="174">IN1</text><text x="791" y="212">VCC</text>
+      <text x="791" y="242">IN2</text><text x="791" y="274">JD-VCC</text><text x="791" y="306">GND</text>
+    </g>
+    <g font-size="17" text-anchor="end" font-weight="bold">
+      <text x="453" y="115">DHT11</text><text x="453" y="189">Digital LDR</text>
+      <text x="453" y="257">SSD1306</text>
+    </g>
+    <text x="791" y="101" font-size="18" font-weight="bold">HL-52S relay</text>
+    <g font-size="15" fill="#ccc">
+      <text x="791" y="126">JD-VCC jumper off</text>
+      <text x="453" y="284" text-anchor="end">I²C · 0x3C</text>
+      <text x="952" y="174" text-anchor="end">Active LOW</text>
+      <text x="952" y="242" text-anchor="end">Unused</text>
+    </g>
+    <g font-size="16" fill="#ddd">
+      <text x="30" y="370">All three modules share 3V3 and GND.</text>
+      <text x="530" y="370">Control side only. Verify the 5 V supply first.</text>
+    </g>
+  </g>
+</svg>
