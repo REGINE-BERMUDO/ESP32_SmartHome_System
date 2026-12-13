@@ -1,0 +1,26 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Refresh ESP32 IntelliSense",
+            "type": "process",
+            "command": "${userHome}/.platformio/penv/bin/pio",
+            "windows": {
+                "command": "${userHome}/.platformio/penv/Scripts/pio.exe"
+            },
+            "args": ["run", "-d", "firmware/multisensor", "-t", "compiledb"],
+            "dependsOn": "Refresh smart plug compilation database",
+            "problemMatcher": []
+        },
+        {
+            "label": "Refresh smart plug compilation database",
+            "type": "process",
+            "command": "${userHome}/.platformio/penv/bin/pio",
+            "windows": {
+                "command": "${userHome}/.platformio/penv/Scripts/pio.exe"
+            },
+            "args": ["run", "-d", "firmware/smart_plug", "-t", "compiledb"],
+            "problemMatcher": []
+        }
+    ]
+}

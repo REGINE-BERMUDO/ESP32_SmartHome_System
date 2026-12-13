@@ -1,0 +1,7 @@
+{
+    "C_Cpp.default.compilerPath": "${userHome}/.platformio/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32-elf-g++",
+    "C_Cpp.default.compileCommands": [
+        "${workspaceFolder}/firmware/multisensor/compile_commands.json",
+        "${workspaceFolder}/firmware/smart_plug/compile_commands.json"
+    ]
+}
