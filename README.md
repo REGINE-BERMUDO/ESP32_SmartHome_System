@@ -189,6 +189,13 @@ pio run -d firmware/smart_plug
 pio run -d firmware/multisensor
 ```
 
+When you open the repository root in VS Code, these builds also configure
+IntelliSense. With PlatformIO installed through VS Code, you can run
+**Tasks: Run Task** and select **Build both ESP32 applications and refresh IntelliSense**.
+The workspace reads each ESP-IDF compilation database from
+`.pio/build/esp32dev/` so the C/C++ extension can find the full compiler
+paths. Rebuild after cleaning the build folders or moving the repository.
+
 ### 3. Upload over USB
 
 Connect one board at a time. Identify its serial port, then replace `COM5` below with that port. This example flashes the Smart Plug.
