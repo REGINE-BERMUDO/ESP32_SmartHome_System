@@ -1,6 +1,7 @@
 #include "esp_log.h"
 #include "AppDriver.hpp"
 #include "AppNode.hpp"
+#include "Climate.hpp"
 #include "esp_rmaker_core.h"
 #include "esp_rmaker_standard_types.h"
 #include "dht.h"
@@ -211,7 +212,7 @@ static void sensorTask(void *arg)
             &humidity,
             &temperature);
 
-        if (err == ESP_OK && temperature >= 0 && temperature <= 50 && humidity >= 20 && humidity <= 90)
+        if (err == ESP_OK && validClimate(temperature, humidity))
         {
             ESP_LOGI(TAG, "Temperature: %.1f C | Humidity: %.1f%%",
                      temperature, humidity);
