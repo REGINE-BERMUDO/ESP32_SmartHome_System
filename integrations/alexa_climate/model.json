@@ -1,0 +1,26 @@
+{
+    "interactionModel": {
+        "languageModel": {
+            "invocationName": "lab climate",
+            "intents": [
+                {
+                    "name": "TemperatureIntent",
+                    "samples": ["the temperature", "what is the temperature", "the lab temperature"]
+                },
+                {
+                    "name": "HumidityIntent",
+                    "samples": ["the humidity", "what is the humidity", "the relative humidity"]
+                },
+                {
+                    "name": "ClimateIntent",
+                    "samples": ["both readings", "temperature and humidity", "the room conditions"]
+                },
+                {"name": "AMAZON.HelpIntent", "samples": []},
+                {"name": "AMAZON.StopIntent", "samples": []},
+                {"name": "AMAZON.CancelIntent", "samples": []},
+                {"name": "AMAZON.FallbackIntent", "samples": []}
+            ],
+            "types": []
+        }
+    }
+}
