@@ -69,10 +69,20 @@ monitor window. COM4 repeatedly emitted a Power:false fragment.
 That repetition remains unexplained and is not evidence of a successful
 physical relay test.
 
+## On-board Unity execution
+
+The user subsequently supplied successful serial test output for both
+boards. The Multisensor on COM23 passed all seven climate cases and the
+Smart Plug on COM4 passed both relay-mapping cases. See
+[On-board Unity test results](unit_testing.md) for the commands, PASS
+lines, durations and scope. These are nine successful on-board unit
+tests. Physical relay switching still requires separate observation.
+
+The supplied [static analysis results](static_analysis_results.md) also
+show both Cppcheck runs passed with six low-severity findings each.
+
 ## Checks awaiting evidence
 
-- Unity execution on COM4 and COM23, including each PASS line and final
-  test-count summary.
 - Physical relay contacts, indicator and connected load following commands.
 - OLED readability and absence of flicker during operation.
 - New schedule, scene and light-automation regression results.
