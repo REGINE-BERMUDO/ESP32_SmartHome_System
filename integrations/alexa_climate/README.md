@@ -18,6 +18,27 @@ Manager usage can incur charges. No cloud resources have been deployed.
 The custom invocation “ask lab climate” is required for these commands.
 Plug power commands still use the existing ESP RainMaker smart home skill.
 
+Every successful reading request also sends a Simple card with both
+DHT11 values, even if the spoken question asks for only one.
+
+```text
+Lab Climate - DHT11
+Temperature: 23.4 °C
+Relative humidity: 54.0 %
+```
+
+The values above are an example. The card uses the validated cloud sample.
+Temperature remains in Celsius in the card and spoken response.
+View skill cards in the Alexa app's Activity page. Compatible Alexa
+screens may also show them. Invalid or stale readings produce no data card.
+This does not customize the separate RainMaker device tile in Alexa.
+
+For that tile or native Alexa answers, set Alexa's temperature measurement
+unit to Celsius in the app's settings or the Echo device's Measurement
+Units settings, depending on your app version and device. That preference
+is managed by your Amazon account. The ESP32 OLED already displays Celsius
+and humidity.
+
 ## 1. Update the multisensor
 
 The firmware now declares the standard temperature-sensor device type and
@@ -118,7 +139,7 @@ From the repository root, run the tests without AWS credentials.
 python -m unittest discover -s integrations/alexa_climate -v
 ```
 
-On December 14, 2026, 11 tests passed and the multisensor application
+On December 14, 2026, 13 tests passed and the multisensor application
 built successfully. Tests use simulated API responses. AWS deployment,
 real RainMaker credential access, Alexa discovery and spoken responses on
 an actual Alexa device remain unverified. The updated firmware has not
@@ -130,3 +151,5 @@ been flashed as part of this change.
 - [RainMaker voice assistant guide](https://docs.rainmaker.espressif.com/docs/dev/firmware/fw_usage_guides/voice-assistant-usage/)
 - [Alexa humidity interface and its absence of voice utterances](https://www.developer.amazon.com/ja/docs/alexaplus/device-apis/alexa-humiditysensor)
 - [Hosting a custom skill in Lambda](https://developer.amazon.com/en-US/docs/alexa/custom-skills/host-a-custom-skill-as-an-aws-lambda-function.html)
+- [Displaying custom skill cards in Alexa](https://developer.amazon.com/en-US/docs/alexa/custom-skills/include-a-card-in-your-skills-response.html)
+- [Alexa temperature unit preferences](https://developer.amazon.com/en-US/docs/alexa/custom-skills/device-settings-api-reference.html)
