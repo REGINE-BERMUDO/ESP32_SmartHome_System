@@ -11,6 +11,7 @@
 #include "freertos/task.h"
 #include "freertos/semphr.h"
 #include <cstdio>
+#include <ctime>
 
 static const char *TAG = "multisensor";
 
@@ -254,7 +255,7 @@ namespace
                 "Multisensor Node",
                 "Multisensor",
                 "Multisensor",
-                nullptr)
+                ESP_RMAKER_DEVICE_TEMP_SENSOR)
         {
         }
     void reportClimate(float temperature, float humidity)
@@ -268,6 +269,11 @@ namespace
     if (err == ESP_OK)
         err = esp_rmaker_param_update(
             m_humidity, esp_rmaker_float(humidity));
+
+    // Voice queries use the sample time to reject old cloud readings.
+    if (err == ESP_OK)
+        err = esp_rmaker_param_update(
+            m_readingTime, esp_rmaker_int(static_cast<int>(std::time(nullptr))));
 
     if (err == ESP_OK && m_lightLevel >= 0)
     {
@@ -335,7 +341,10 @@ namespace
                 esp_rmaker_str("WAITING"),
                 PROP_FLAG_READ);
 
-            if (!m_temperature || !m_humidity || !m_light)
+            m_readingTime = esp_rmaker_param_create(
+                "Reading Time", nullptr, esp_rmaker_int(0), PROP_FLAG_READ);
+
+            if (!m_temperature || !m_humidity || !m_light || !m_readingTime)
             {
                 return ESP_ERR_NO_MEM;
             }
@@ -358,6 +367,12 @@ namespace
             ESP_ERROR_CHECK(esp_rmaker_device_add_param(
                 device, m_light));
 
+            ESP_ERROR_CHECK(esp_rmaker_device_add_param(
+                device, m_readingTime));
+
+            ESP_ERROR_CHECK(esp_rmaker_device_assign_primary_param(
+                device, m_temperature));
+
             ESP_LOGI(TAG, "Sensor parameters registered");
 
             return ESP_OK;
@@ -367,6 +382,7 @@ namespace
         esp_rmaker_param_t *m_temperature = nullptr;
         esp_rmaker_param_t *m_humidity = nullptr;
         esp_rmaker_param_t *m_light = nullptr;
+        esp_rmaker_param_t *m_readingTime = nullptr;
         int m_lightLevel = -1;
     };
 
