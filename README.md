@@ -12,11 +12,11 @@
 
 [![Two application builds passed](docs/assets/badges/builds.svg)](#application-builds) [Unity 9/9 passed](docs/unit_testing.md) [Cppcheck passed, 6 low per project](docs/static_analysis_results.md) [![OTA tests pending](docs/assets/badges/ota.svg)](#ota)
 
-[Overview](#overview) · [Architecture](#architecture) · [FreeRTOS](#freertos) · [Hardware](#hardware) · [Setup](#setup) · [Demo](#demo) · [Verification](#verification) · [Project records](#records) · [References](#references)
+[Overview](#overview) · [Architecture](#architecture) · [FreeRTOS](#freertos) · [Hardware](#hardware) · [Setup](#setup) · [Alexa](#alexa) · [Demo](#demo) · [Verification](#verification) · [Project records](#records) · [References](#references)
 
 </div>
 
-> The badges summarize recorded checks as of December 13, 2026. The December 11 hardware tests cover an earlier firmware revision. The current firmware still needs on-board testing.
+> Recorded checks include the December 14, 2026 on-board Unity results and serial observations. The December 11 functional tests cover an earlier firmware revision. Alexa cloud deployment and live voice verification remain unconfirmed.
 
 <a id="overview"></a>
 
@@ -28,7 +28,7 @@ This BCA152 project connects two ESP32 DevKit V1 boards through **ESP RainMaker*
 
 ### Motivation
 
-For Alexa voice control, follow the [RainMaker account linking and voice command guide](docs/alexa_voice_control.md). The existing plug Power parameter supports this integration. Alexa setup and voice verification are pending.
+The [Alexa integration](#alexa) adds voice commands for the plug and a custom skill for DHT11 climate readings. Its setup guides and verification status are recorded below.
 
 The best spot to measure daylight may be across the room from the outlet. Splitting the system across two boards lets the sensor sit near a window while the plug stays with the load. A change to the lighting rule only requires editing the automation in RainMaker.
 
@@ -41,6 +41,7 @@ The best spot to measure daylight may be across the room from the outlet. Splitt
 | Light automation | A digital light sensor triggers a GPIO interrupt. Two RainMaker rules map `DARK` to ON and `BRIGHT` to OFF. |
 | Scenes and schedules | **Welcome Home** turns the plug on. **Goodnight** turns it off. Schedules use `Asia/Manila` time. |
 | Firmware updates | Each node registers RainMaker over-the-air (OTA) updates with a distinct application name and two firmware slots. |
+| Alexa voice integration | The RainMaker skill provides the plug-control path. A separate Lab Climate skill implements temperature and humidity answers with a Celsius display card. Live voice testing remains unconfirmed. |
 
 ### Learning objectives
 
@@ -233,6 +234,120 @@ The firmware registers services and parameters. Create these rules and scenes in
 
 Enable both light rules. To test scheduling separately, set two one-time actions a few minutes apart in `Asia/Manila` and hold the lighting steady.
 
+<a id="alexa"></a>
+
+## Amazon Alexa integration
+
+This extension follows the Alexa exercise on printed pages 423–425 of the
+Smart Home lab. We retained RainMaker as the connection between Alexa and
+the two ESP32 boards. The RainMaker skill handles plug control and standard
+temperature discovery. We also implemented a private custom skill,
+**Lab Climate**, to answer temperature and humidity questions together.
+
+### Connect the existing RainMaker skill
+
+1. Confirm both boards are online in the RainMaker app and that the plug's
+   manual Power control works.
+2. In RainMaker, open **Settings → Voice Services → Amazon Alexa**.
+3. Complete account linking with the RainMaker account that owns the nodes
+   and the intended Amazon account. Alternatively, enable the **ESP RainMaker**
+   skill from Alexa's **Skills & Games** and link that account.
+4. Allow Alexa to discover devices, then check **Plug** and **Multisensor**
+   under **Devices**.
+5. Use each discovered device's name when speaking. If renamed, substitute
+   the new name in the commands below.
+
+The plug already exposes the standard `esp.device.plug` type and primary
+`Power` parameter. Alexa commands use the same firmware callback as the
+RainMaker app. The multisensor now declares
+`esp.device.temperature-sensor` and assigns Temperature as its primary
+parameter while preserving Humidity and Light Status.
+
+| Intended command | Integration | Verification |
+| --- | --- | --- |
+| “Alexa, turn on Plug.” | Existing ESP RainMaker skill | Voice execution not recorded |
+| “Alexa, turn off Plug.” | Existing ESP RainMaker skill | Voice execution not recorded |
+| “Alexa, what is the temperature of Multisensor?” | Standard temperature-sensor discovery through RainMaker | Voice execution not recorded |
+| “Alexa, ask lab climate for the humidity.” | Private Lab Climate custom skill | Handler tested locally; deployment pending |
+| “Alexa, ask lab climate for temperature and humidity.” | Private Lab Climate custom skill | Handler tested locally; deployment pending |
+
+Follow the [account-linking guide](docs/alexa_voice_control.md) for plug
+control. The Lab Climate commands need the separate deployment described
+below. RainMaker account linking by itself does not deploy this custom skill.
+
+### What we implemented for climate queries
+
+The [multisensor firmware](firmware/multisensor/src/main.cpp) publishes the
+DHT11's Celsius temperature and relative humidity to RainMaker. We added
+a read-only **Reading Time** field with the sample's Unix timestamp.
+The custom skill uses that field to reject readings older than 60 seconds,
+invalid values and unsynchronized timestamps.
+
+```mermaid
+flowchart LR
+    U["Voice question"] --> A["Alexa<br/>Lab Climate"]
+    A --> F["AWS Lambda handler"]
+    S["AWS Secrets Manager<br/>RainMaker credential"] --> F
+    F -->|Read latest parameters| C["ESP RainMaker"]
+    M["Multisensor<br/>DHT11"] -->|Wi-Fi / MQTT| C
+    F -->|Speech and display card| A
+```
+
+The handler speaks **degrees Celsius** and **percent relative humidity**.
+Every successful reading request also returns a card containing both values,
+including when the spoken question asks for only temperature or humidity.
+For example, a card could show the following sample values.
+
+```text
+Lab Climate - DHT11
+Temperature: 23.4 °C
+Relative humidity: 54.0 %
+```
+
+The card appears in Alexa's Activity view and may display on compatible
+Alexa screens. It is separate from the RainMaker Multisensor device tile.
+Alexa's app or device temperature-unit preference controls that tile's
+Celsius/Fahrenheit display. Firmware already reports Celsius. Displaying
+humidity on the native tile depends on the RainMaker Alexa integration
+and has not been verified here.
+
+### Where the Alexa files belong
+
+| File or directory | Purpose |
+| --- | --- |
+| [docs/alexa_voice_control.md](docs/alexa_voice_control.md) | RainMaker account linking, plug commands and serial checks |
+| [integrations/alexa_climate/README.md](integrations/alexa_climate/README.md) | Full custom-skill setup and deployment instructions |
+| [model.json](integrations/alexa_climate/model.json) | Import into the Alexa Developer Console interaction model; defines the lab climate invocation and reading intents |
+| [src/skill.py](integrations/alexa_climate/src/skill.py) | Deploy as the Lambda handler; reads RainMaker and builds speech and card responses |
+| [template.yaml](integrations/alexa_climate/template.yaml) | AWS SAM template for Lambda, execution permissions and the Alexa trigger |
+| [configure_secret.py](integrations/alexa_climate/configure_secret.py) | Run locally to place the RainMaker refresh credential and node ID in AWS Secrets Manager |
+| [test_skill.py](integrations/alexa_climate/test_skill.py) | Local handler tests with simulated cloud responses |
+
+The custom skill serves one configured Alexa household and one RainMaker
+node. It needs an Amazon Developer account, an AWS account and access to
+the RainMaker node. Its credential belongs in Secrets Manager. It should
+not be placed in the ESP32 firmware, interaction model or repository.
+AWS Lambda and Secrets Manager usage can incur charges.
+
+To activate it, upload the timestamp-enabled multisensor firmware, create
+a Custom skill in the Alexa Developer Console, import the interaction model,
+configure the AWS secret, deploy the SAM template and connect the returned
+Lambda ARN to the skill. The [deployment guide](integrations/alexa_climate/README.md)
+includes the account restrictions, commands and development-test procedure.
+
+### Alexa verification status
+
+The multisensor firmware built successfully after the metadata and timestamp
+changes. **All 13 custom-skill tests passed locally**, covering reading
+responses, Celsius and humidity cards, stale data, cloud failures and
+account restrictions. The AWS deployment template passed local validation.
+These checks used simulated cloud responses.
+
+AWS deployment, real credential access and spoken responses on an actual
+Alexa device have not been verified. These results are separate from the
+[nine on-board Unity cases](docs/unit_testing.md), which test climate
+validation and relay-level mapping.
+
 <a id="demo"></a>
 
 ## <img src="docs/assets/icons/records.svg" width="26" height="26" alt=""> Demonstration
@@ -386,6 +501,7 @@ ESP32_SmartHome_System/
 │   │   └── src/main.cpp
 │   └── smart_plug/              Relay, schedules and scenes
 │       └── src/main.cpp
+├── integrations/alexa_climate/  Private Alexa climate skill and deployment guide
 ├── docs/                        Setup guides, test records and artwork
 └── README.md
 ```
@@ -420,6 +536,8 @@ See [troubleshooting](docs/troubleshooting.md) for provisioning, scheduling, fir
 <a id="references"></a>
 
 ## <img src="docs/assets/icons/references.svg" width="26" height="26" alt=""> References and acknowledgments
+
+- **Alexa integration** — [ESP RainMaker voice assistant guide](https://docs.rainmaker.espressif.com/docs/dev/firmware/fw_usage_guides/voice-assistant-usage/), [hosting an Alexa custom skill in Lambda](https://developer.amazon.com/en-US/docs/alexa/custom-skills/host-a-custom-skill-as-an-aws-lambda-function.html) and [Alexa display cards](https://developer.amazon.com/en-US/docs/alexa/custom-skills/include-a-card-in-your-skills-response.html).
 
 - **Firmware foundation** — Vedat Ozan Öner, [*Developing IoT Projects with ESP32*, second edition, Chapter 9](https://github.com/PacktPublishing/Developing-IoT-Projects-with-ESP32-2nd-edition/tree/main/ch9). This project adapts the shared node design for the two DevKit V1 boards.
 - **Platform documentation** — [ESP RainMaker](https://docs.rainmaker.espressif.com/), [ESP-IDF FreeRTOS](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html) and [ESP32 GPIO](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html).
