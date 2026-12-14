@@ -28,6 +28,8 @@ This BCA152 project connects two ESP32 DevKit V1 boards through **ESP RainMaker*
 
 ### Motivation
 
+For Alexa voice control, follow the [RainMaker account linking and voice command guide](docs/alexa_voice_control.md). The existing plug Power parameter supports this integration. Alexa setup and voice verification are pending.
+
 The best spot to measure daylight may be across the room from the outlet. Splitting the system across two boards lets the sensor sit near a window while the plug stays with the load. A change to the lighting rule only requires editing the automation in RainMaker.
 
 ### Features
