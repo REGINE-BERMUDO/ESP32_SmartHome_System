@@ -10,7 +10,7 @@
 
 [![ESP RainMaker 1.16.0](docs/assets/badges/rainmaker.svg)](components/ch9_common/idf_component.yml) [![Wi-Fi 2.4 GHz](docs/assets/badges/wifi.svg)](#setup) [![Bluetooth LE provisioning](docs/assets/badges/ble.svg)](#provisioning) [![FreeRTOS with two application tasks](docs/assets/badges/freertos.svg)](#freertos)
 
-[![Two application builds passed](docs/assets/badges/builds.svg)](#application-builds) [![Nine Unity cases pending execution](docs/assets/badges/unity.svg)](#unit-testing) [![Cppcheck reported one style suggestion](docs/assets/badges/cppcheck.svg)](#static-code-analysis) [![OTA tests pending](docs/assets/badges/ota.svg)](#ota)
+[![Two application builds passed](docs/assets/badges/builds.svg)](#application-builds) [Unity 9/9 passed](docs/unit_testing.md) [Cppcheck passed, 6 low per project](docs/static_analysis_results.md) [![OTA tests pending](docs/assets/badges/ota.svg)](#ota)
 
 [Overview](#overview) · [Architecture](#architecture) · [FreeRTOS](#freertos) · [Hardware](#hardware) · [Setup](#setup) · [Demo](#demo) · [Verification](#verification) · [Project records](#records) · [References](#references)
 
@@ -280,9 +280,9 @@ PlatformIO reported RAM usage at build time. The remaining slot space uses the a
 
 ### Unit testing
 
-The Unity suites and Cppcheck settings are preserved on `test/static-analysis-and-unit-testing`. Run the test and analysis commands below from a checkout of that branch. The results here predate the revert on `main`.
+The Unity suites are preserved on `test/static-analysis-and-unit-testing`. The user executed both suites from the separate `.pio/unit-tests` checkout at `5f95077`. All **9 cases passed on ESP32 hardware**, with 7 Multisensor cases on COM23 and 2 Smart Plug cases on COM4. See the [serial evidence and test scope](docs/unit_testing.md).
 
-Both Unity 2.6.1 suites compiled and linked on December 13, 2026. PlatformIO reported `SKIPPED` because the builds omitted upload and execution. **Zero of nine Unity cases ran on a board.**
+Both Unity 2.6.1 suites compiled and linked on December 13, 2026. PlatformIO reported `SKIPPED` because the builds omitted upload and execution. At that earlier stage, zero of nine cases ran on a board. The later hardware results above supersede that execution status.
 
 | Suite | Cases | Expected behavior |
 | --- | ---: | --- |
@@ -312,7 +312,7 @@ The [unit test record](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/
 
 ### Static code analysis
 
-Use the `test/static-analysis-and-unit-testing` branch to reproduce these checks.
+The latest [user-supplied Cppcheck runs](docs/static_analysis_results.md) both passed with **0 high, 0 medium and 6 low findings per project**. The historical scan below used different options and reported one low finding per project.
 
 Both Cppcheck 2.11 scans on `920f0ea` passed. Each scan covered its application’s `main.cpp` and the shared `AppDriver.cpp` and `AppNode.cpp`. Both reported the same low-severity suggestion.
 
@@ -368,7 +368,7 @@ The next hardware checks cover startup with the relay off, reconnect behavior, a
 
 1. Track the age of the last valid climate reading and show a stale-data indicator on the OLED.
 2. Resend cached light status on MQTT reconnection even if the DHT11 is unavailable.
-3. Run the nine Unity cases on the boards and record load behavior during power cycles, network outages and OTA recovery.
+3. Repeat the nine Unity cases after relevant logic changes. Record physical load behavior during power cycles, network outages and OTA recovery separately.
 
 <a id="records"></a>
 
