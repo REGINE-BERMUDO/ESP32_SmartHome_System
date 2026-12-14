@@ -1,0 +1,54 @@
+# User-supplied static analysis results
+
+Recorded on December 14, 2026 from the user's pasted PlatformIO output.
+Both Cppcheck runs completed with PASSED status. Each reported zero high,
+zero medium and six low-severity style findings.
+
+| Firmware | Environment | High | Medium | Low | Result | Duration |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| Multisensor | esp32dev | 0 | 0 | 6 | PASSED | 00:00:00.486 |
+| Smart Plug | esp32dev | 0 | 0 | 6 | PASSED | 00:00:00.328 |
+
+The user ran pio check in each project's own directory.
+
+```powershell
+pio check -d firmware/multisensor
+pio check -d firmware/smart_plug
+```
+
+The log identifies espressif32@8.0.0, esp32dev, ESP-IDF and Cppcheck.
+It does not include an exact source revision or full analyzer flags.
+The local platformio.ini files had uncommitted analysis settings when
+this evidence was documented.
+
+## Findings reported by each scan
+
+| Source | Line | ID | Message |
+| --- | ---: | --- | --- |
+| components/ch9_common/src/AppDriver.cpp | 11 | unusedFunction | The function init is never used |
+| components/ch9_common/src/AppDriver.cpp | 33 | unusedFunction | The function start is never used |
+| components/ch9_common/src/AppNode.cpp | 74 | constVariablePointer | Variable name_param can be declared as pointer to const |
+| components/ch9_common/src/AppNode.cpp | 26 | unusedFunction | The function init is never used |
+| components/ch9_common/src/AppNode.cpp | 133 | unusedFunction | The function start is never used |
+| firmware/multisensor/src/main.cpp | 323 | unusedFunction | The function defineDevice is never used; multisensor scan only |
+| firmware/smart_plug/src/main.cpp | 29 | unusedFunction | The function defineDevice is never used; smart plug scan only |
+
+Each scan contains five findings in the shared component and one in its
+application. Shared-source findings are repeated across scans.
+
+The unusedFunction findings need review in the context of framework entry
+points, callbacks and virtual calls. The diagnostic alone does not justify
+removing these methods. The pointer-to-const finding is a style suggestion.
+All reported findings remain open.
+
+## Relationship to the earlier snapshot
+
+The [earlier analysis snapshot](static_analysis_latest.md) used explicit
+warning, style, performance and portability flags with a generic unix32
+model. It recorded one low finding per project. This supplied run reports
+additional unusedFunction findings. Different analyzer options and context
+can produce different results.
+
+Static analysis is performed on the computer. It does not establish
+physical hardware behavior or replace the
+[on-board Unity results](unit_testing.md).
