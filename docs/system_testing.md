@@ -1,5 +1,13 @@
 # System testing and validation
 
+Serial verification from December 14, 2026 is recorded in
+[Hardware serial verification](hardware_test_results.md). Both boards
+booted after verified USB uploads, connected to MQTT and continued past
+the OTA startup check during the recorded observation windows. The
+multisensor reported climate and light data, and the Smart Plug logged
+ON/OFF callbacks. Physical relay operation and on-board Unity pass counts
+remain awaiting evidence.
+
 Historical evidence is retained unchanged in [scheduling](scheduling_tests.md), [scenes](scenes_tests.md), and [automation](automation_tests.md). PASS applies to the tested historical firmware only; it does not certify the new OTA-enabled images.
 
 Status vocabulary: PASS = recorded actual test evidence; IMPLEMENTED = code present; BUILD VERIFIED = successful actual compilation/linking; STATICALLY REVIEWED = reviewed without execution; PENDING HARDWARE TEST = requires physical devices; BLOCKED = unavailable prerequisite.
@@ -10,7 +18,7 @@ Use low-voltage loads only, with the two boards separately identifiable. Record 
 
 | # | Test | Expected result | Historical evidence | New build status |
 |---|---|---|---|---|
-| 1 | Build both projects | Compiler/linker success; binary fits 0x1D0000 slot | Not established here | BLOCKED (local build tools unavailable) |
+| 1 | Build both projects | Compiler/linker success; binary fits 0x1D0000 slot | Successful builds and uploads recorded in hardware_test_results.md | BUILD VERIFIED |
 | 2 | USB flash baseline and boot | Correct project/version; no crash; plug initially OFF | Not established here | PENDING HARDWARE TEST |
 | 3 | Relay ON/OFF | Low-voltage load follows commanded state; active LOW | Scene tests | PENDING HARDWARE TEST |
 | 4 | Wi-Fi and provisioning | Existing configuration retained; first-time BLE provisioning works on a test node | Not established here | PENDING HARDWARE TEST |
