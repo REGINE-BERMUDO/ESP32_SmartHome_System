@@ -75,12 +75,13 @@ def validate_reading(params, now):
     return temperature, humidity
 
 
-def speak(text, end=True):
+def speak(text, end=True, card=None):
     return {
         "version": "1.0",
         "response": {
             "outputSpeech": {"type": "PlainText", "text": text},
             "shouldEndSession": end,
+            **({"card": card} if card is not None else {}),
             **({} if end else {"reprompt": {"outputSpeech": {
                 "type": "PlainText", "text": "Ask for temperature, humidity, or both."
             }}}),
@@ -119,8 +120,16 @@ def lambda_handler(event, context):
         )
     temp_text = f"The temperature is {temperature:.1f} degrees Celsius."
     humidity_text = f"The relative humidity is {humidity:.1f} percent."
+    card = {
+        "type": "Simple",
+        "title": "Lab Climate - DHT11",
+        "content": (
+            f"Temperature: {temperature:.1f} \u00b0C\n"
+            f"Relative humidity: {humidity:.1f} %"
+        ),
+    }
     if intent == "TemperatureIntent":
-        return speak(temp_text)
+        return speak(temp_text, card=card)
     if intent == "HumidityIntent":
-        return speak(humidity_text)
-    return speak(temp_text + " " + humidity_text)
+        return speak(humidity_text, card=card)
+    return speak(temp_text + " " + humidity_text, card=card)
