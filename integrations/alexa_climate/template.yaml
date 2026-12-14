@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Private Alexa skill querying the RainMaker lab multisensor
+Parameters:
+  AlexaSkillId:
+    Type: String
+    AllowedPattern: 'amzn1.ask.skill.[A-Za-z0-9-]+'
+  AlexaUserId:
+    Type: String
+    NoEcho: true
+    MinLength: 1
+  RainMakerSecretArn:
+    Type: String
+    AllowedPattern: 'arn:aws:secretsmanager:.*'
+Resources:
+  Climate:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: skill.lambda_handler
+      Runtime: python3.12
+      Timeout: 8
+      MemorySize: 128
+      ReservedConcurrentExecutions: 1
+      Environment:
+        Variables:
+          ALEXA_SKILL_ID: !Ref AlexaSkillId
+          ALEXA_USER_ID: !Ref AlexaUserId
+          RAINMAKER_SECRET_ARN: !Ref RainMakerSecretArn
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - secretsmanager:GetSecretValue
+                - secretsmanager:PutSecretValue
+              Resource: !Ref RainMakerSecretArn
+  AlexaPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt Climate.Arn
+      Principal: alexa-appkit.amazon.com
+      EventSourceToken: !Ref AlexaSkillId
+Outputs:
+  Endpoint:
+    Description: Set this ARN as the Alexa custom skill endpoint
+    Value: !GetAtt Climate.Arn
