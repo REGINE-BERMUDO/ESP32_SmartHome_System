@@ -1,0 +1,54 @@
+{
+  "smart_plug": [
+    {
+      "env": "esp32dev",
+      "tool": "cppcheck",
+      "duration": 0.6567394733428955,
+      "defects": [
+        {
+          "severity": "low",
+          "category": "style",
+          "message": "Variable 'name_param' can be declared as pointer to const",
+          "file": "D:\\BCA152\\ESP32_SmartHome_System\\components\\ch9_common\\src\\AppNode.cpp",
+          "line": 74,
+          "column": 29,
+          "callstack": "[D:\\BCA152\\ESP32_SmartHome_System\\components\\ch9_common\\src\\AppNode.cpp:74]",
+          "id": "constVariablePointer",
+          "cwe": "398"
+        }
+      ],
+      "succeeded": true,
+      "stats": {
+        "D:\\BCA152\\ESP32_SmartHome_System\\components\\ch9_common\\src": {
+          "low": 1
+        }
+      }
+    }
+  ],
+  "multisensor": [
+    {
+      "env": "esp32dev",
+      "tool": "cppcheck",
+      "duration": 0.5107927322387695,
+      "defects": [
+        {
+          "severity": "low",
+          "category": "style",
+          "message": "Variable 'name_param' can be declared as pointer to const",
+          "file": "D:\\BCA152\\ESP32_SmartHome_System\\components\\ch9_common\\src\\AppNode.cpp",
+          "line": 74,
+          "column": 29,
+          "callstack": "[D:\\BCA152\\ESP32_SmartHome_System\\components\\ch9_common\\src\\AppNode.cpp:74]",
+          "id": "constVariablePointer",
+          "cwe": "398"
+        }
+      ],
+      "succeeded": true,
+      "stats": {
+        "D:\\BCA152\\ESP32_SmartHome_System\\components\\ch9_common\\src": {
+          "low": 1
+        }
+      }
+    }
+  ]
+}
