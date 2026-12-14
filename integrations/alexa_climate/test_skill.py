@@ -49,6 +49,28 @@ class SkillTests(unittest.TestCase):
         self.assertIn("23.4 degrees Celsius", self.respond())
         self.assertIn("54.0 percent", self.respond())
 
+    def test_all_reading_intents_display_celsius_and_humidity(self):
+        for intent in ("TemperatureIntent", "HumidityIntent", "ClimateIntent"):
+            with self.subTest(intent=intent), patch.object(
+                skill, "read_cloud", return_value=READING
+            ), patch.object(skill.time, "time", return_value=NOW):
+                response = skill.lambda_handler(event(intent), None)["response"]
+                self.assertEqual(response["card"], {
+                    "type": "Simple",
+                    "title": "Lab Climate - DHT11",
+                    "content": "Temperature: 23.4 \u00b0C\nRelative humidity: 54.0 %",
+                })
+                self.assertNotIn("Fahrenheit", json.dumps(response))
+
+    def test_stale_reading_has_no_display_card(self):
+        data = copy.deepcopy(READING)
+        data["Multisensor"]["Reading Time"] = NOW - 61
+        with patch.object(skill, "read_cloud", return_value=data), patch.object(
+            skill.time, "time", return_value=NOW
+        ):
+            response = skill.lambda_handler(event(), None)["response"]
+        self.assertNotIn("card", response)
+
     def test_stale_invalid_missing_and_future_readings(self):
         for key, values in {
             "Reading Time": [NOW - 61, NOW + 1, 0, None, True],
