@@ -5,8 +5,9 @@ Serial verification from December 14, 2026 is recorded in
 booted after verified USB uploads, connected to MQTT and continued past
 the OTA startup check during the recorded observation windows. The
 multisensor reported climate and light data, and the Smart Plug logged
-ON/OFF callbacks. Physical relay operation and on-board Unity pass counts
-remain awaiting evidence.
+ON/OFF callbacks. Subsequently supplied terminal output confirms all
+[nine on-board Unity cases passed](unit_testing.md). Physical relay
+operation remains awaiting evidence.
 
 Historical evidence is retained unchanged in [scheduling](scheduling_tests.md), [scenes](scenes_tests.md), and [automation](automation_tests.md). PASS applies to the tested historical firmware only; it does not certify the new OTA-enabled images.
 
