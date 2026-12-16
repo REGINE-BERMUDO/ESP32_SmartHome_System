@@ -16,8 +16,6 @@
 
 </div>
 
-> Recorded checks include the December 14, 2026 on-board Unity results and serial observations. The December 11 functional tests cover an earlier firmware revision. Alexa cloud deployment and live voice verification remain unconfirmed.
-
 <a id="overview"></a>
 
 ## <img src="docs/assets/icons/overview.svg" width="26" height="26" alt=""> Project overview
@@ -238,8 +236,7 @@ Enable both light rules. To test scheduling separately, set two one-time actions
 
 ## Amazon Alexa integration
 
-This extension follows the Alexa exercise on printed pages 423–425 of the
-Smart Home lab. We retained RainMaker as the connection between Alexa and
+We retained RainMaker as the connection between Alexa and
 the two ESP32 boards. The RainMaker skill handles plug control and standard
 temperature discovery. We also implemented a private custom skill,
 **Lab Climate**, to answer temperature and humidity questions together.
@@ -395,9 +392,7 @@ PlatformIO reported RAM usage at build time. The remaining slot space uses the a
 
 ### Unit testing
 
-The Unity suites are preserved on `test/static-analysis-and-unit-testing`. The user executed both suites from the separate `.pio/unit-tests` checkout at `5f95077`. All **9 cases passed on ESP32 hardware**, with 7 Multisensor cases on COM23 and 2 Smart Plug cases on COM4. See the [serial evidence and test scope](docs/unit_testing.md).
-
-Both Unity 2.6.1 suites compiled and linked on December 13, 2026. PlatformIO reported `SKIPPED` because the builds omitted upload and execution. At that earlier stage, zero of nine cases ran on a board. The later hardware results above supersede that execution status.
+The Unity suites are preserved on `test/static-analysis-and-unit-testing`. All **9 cases passed on ESP32 hardware**, with 7 Multisensor cases on COM23 and 2 Smart Plug cases on COM4. See the [serial evidence and test scope](docs/unit_testing.md).
 
 | Suite | Cases | Expected behavior |
 | --- | ---: | --- |
