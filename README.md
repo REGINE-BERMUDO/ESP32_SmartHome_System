@@ -379,6 +379,21 @@ This project runs on two physical ESP32 boards. The repository has no Wokwi circ
 
 ## <img src="docs/assets/icons/verification.svg" width="26" height="26" alt=""> Testing and verification
 
+### Unit testing and static analysis video
+
+[Watch or download the verification recording](docs/videos/unit-testing-static-analysis-2026-12-14.mp4) · MP4 · approximately 1 minute 14 seconds.
+
+| Jump to | Evidence shown |
+| --- | --- |
+| 00:07–00:14 | Cppcheck PASSED for both projects: 0 high, 0 medium and 6 low findings per project. |
+| 00:21–00:43 | Smart Plug Unity suite: 2 of 2 cases passed. |
+| 00:50–01:04 | Multisensor Unity suite: 7 of 7 cases passed. |
+
+The recording shows terminal results being reviewed. See the
+[unit testing notes](docs/unit_testing.md#video-evidence) and
+[static analysis notes](docs/static_analysis_results.md#video-evidence)
+for the timestamps, source context and verification scope.
+
 ### Application builds
 
 Both applications compiled and linked on December 13, 2026, from [`920f0ea`](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/commit/920f0eaa439acaca2a05e53093fe05a9571d6bc9). Each binary fits within one 1,900,544-byte OTA slot. These results replace the pending build status in the earlier setup and testing notes.

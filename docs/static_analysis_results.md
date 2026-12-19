@@ -21,6 +21,24 @@ It does not include an exact source revision or full analyzer flags.
 The local platformio.ini files had uncommitted analysis settings when
 this evidence was documented.
 
+## Video evidence
+
+[Watch or download the shared recording](videos/unit-testing-static-analysis-2026-12-14.mp4) (MP4, approximately 1 minute 14 seconds; original file: `PXL_20261214_182135330~3.mp4`).
+
+| Video timestamp | Visible evidence |
+| --- | --- |
+| Around 00:07 | Smart Plug `pio check` output: Cppcheck PASSED, with 0 high, 0 medium and 6 low findings. |
+| Around 00:14 | Multisensor output includes `src/main.cpp:323`, the `defineDevice` unused-function finding and a PASSED summary: 5 shared-component low findings plus 1 application low finding. |
+
+The recording corroborates the severity counts and PASS status in the
+pasted logs. It shows terminal output being reviewed and does not identify
+an exact source commit or all analyzer options. Run durations can differ
+from the pasted-log durations in the table above; those values remain
+attributed to the pasted logs. A mistyped `pio chrck` command appears at
+the beginning, followed by the corrected `pio check` and its successful result.
+The later [Unity results](unit_testing.md#video-evidence) are separate from
+the static analysis checks.
+
 ## Findings reported by each scan
 
 | Source | Line | ID | Message |

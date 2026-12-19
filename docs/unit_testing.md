@@ -18,6 +18,28 @@ Durations are PlatformIO's complete suite durations, including build and
 upload work. They are not individual assertion execution times.
 The multisensor log identifies Unity 2.6.1.
 
+## Video evidence
+
+[Watch or download the unit testing and static analysis recording](videos/unit-testing-static-analysis-2026-12-14.mp4) (MP4, approximately 1 minute 14 seconds).
+
+The supplied file, `PXL_20261214_182135330~3.mp4`, shows the terminal results
+documented above. Timestamps below are positions in the recording, not test
+execution durations.
+
+| Video timestamp | Visible evidence |
+| --- | --- |
+| 00:21–00:43 | Smart Plug `test_relay`: `test_power_on_drives_low` and `test_power_off_drives_high` both PASSED; summary reports 2 succeeded in `00:01:00.452`. |
+| 00:50–01:04 | Multisensor `test_climate`: all seven named cases PASSED; summary reports 7 succeeded in `00:12:47.981`. |
+| Around 00:57 | Unity 2.6.1 and ESP-IDF dependency notes appear above the climate results. |
+
+The camera records existing terminal output being reviewed; the short clip
+does not show the full build and execution of both suites. It corroborates
+the recorded nine passing cases and retains the scope limits below.
+The final seconds also show a successful firmware upload and data
+verification, but do not establish restoration of both applications.
+See the [static analysis video notes](static_analysis_results.md#video-evidence)
+for the Cppcheck portion of the same recording.
+
 ## Multisensor evidence
 
 Executed command from the repository root.
