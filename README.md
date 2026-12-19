@@ -10,7 +10,7 @@
 
 [![ESP RainMaker 1.16.0](docs/assets/badges/rainmaker.svg)](components/ch9_common/idf_component.yml) [![Wi-Fi 2.4 GHz](docs/assets/badges/wifi.svg)](#setup) [![Bluetooth LE provisioning](docs/assets/badges/ble.svg)](#provisioning) [![FreeRTOS with two application tasks](docs/assets/badges/freertos.svg)](#freertos)
 
-[![Two application builds passed](docs/assets/badges/builds.svg)](#application-builds) [Unity 9/9 passed](docs/unit_testing.md) [Cppcheck passed, 6 low per project](docs/static_analysis_results.md) [![OTA tests pending](docs/assets/badges/ota.svg)](#ota)
+[![Two application builds passed](docs/assets/badges/builds.svg)](#application-builds) [Unity 9/9 passed](docs/unit_testing.md) [Cppcheck passed, 6 low per project](docs/static_analysis_results.md) [![OTA update passed](docs/assets/badges/ota.svg)](#ota)
 
 [Overview](#overview) · [Architecture](#architecture) · [FreeRTOS](#freertos) · [Hardware](#hardware) · [Setup](#setup) · [Alexa](#alexa) · [Demo](#demo) · [Verification](#verification) · [Project records](#records) · [References](#references)
 
@@ -394,9 +394,10 @@ The recording shows terminal results being reviewed. See the
 [static analysis notes](docs/static_analysis_results.md#video-evidence)
 for the timestamps, source context and verification scope.
 
-**OTA verification: PENDING.** This video documents Unity and Cppcheck
-results. The serial upload shown at the end does not verify a RainMaker
-over-the-air update or rollback. See the [OTA status](#ota).
+**OTA update verification: PASSED (user-confirmed).** Both nodes received
+firmware wirelessly through RainMaker, rebooted and reported the new
+firmware version. This confirmation is separate from the video's serial
+upload. See the [OTA status](#ota).
 
 ### Application builds
 
@@ -474,14 +475,14 @@ The following results come from **December 11, 2026**, before the OTA changes. T
 
 ### OTA and current hardware checks
 
-**Status: PENDING hardware verification.** OTA support is implemented;
-successful wireless updates, the version after reboot and rollback still
-need recorded results for both nodes. The testing video above does not
-complete these checks.
+**Status: PASSED (user-confirmed).** The user confirmed successful RainMaker
+wireless firmware delivery, reboot and reporting of the new firmware version
+on both nodes. Exact tested versions and OTA job logs were not supplied.
+Rollback/recovery verification remains a separate outstanding check.
 
 Both the [Smart Plug](firmware/smart_plug/partitions.csv) and [Multisensor](firmware/multisensor/partitions.csv) partition tables reserve two `0x1D0000` application slots. Check the project name and version of `firmware/<project>/.pio/build/esp32dev/firmware.bin` before deploying an update.
 
-The next hardware checks cover startup with the relay off, reconnect behavior, an authorized `1.0.0` → `1.0.1` update per node, rollback and a repeat of the functional tests. Follow the [OTA guide](docs/ota_guide.md) and [system checklist](docs/system_testing.md). Use the application image built for the target node and verify the version after reboot.
+Remaining hardware checks cover startup with the relay off, reconnect behavior, rollback and a repeat of the functional tests after OTA. Follow the [OTA guide](docs/ota_guide.md) and [system checklist](docs/system_testing.md).
 
 ## <img src="docs/assets/icons/engineering.svg" width="26" height="26" alt=""> Engineering decisions and lessons learned
 

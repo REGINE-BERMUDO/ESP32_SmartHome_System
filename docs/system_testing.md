@@ -15,6 +15,11 @@ Status vocabulary: PASS = recorded actual test evidence; IMPLEMENTED = code pres
 
 ## Ordered validation checklist
 
+OTA update delivery, reboot and reporting of the new firmware version on
+both nodes are **PASS (user-confirmed)**. Exact tested versions and OTA job
+logs were not supplied. This confirmation does not cover rollback/recovery
+or a complete post-OTA functional regression.
+
 Use low-voltage loads only, with the two boards separately identifiable. Record firmware versions, commit, serial evidence, observed physical behavior and application status. Do not attach exposed mains to a breadboard.
 
 | # | Test | Expected result | Historical evidence | New build status |
@@ -31,8 +36,8 @@ Use low-voltage loads only, with the two boards separately identifiable. Record 
 | 10 | Scheduled ON/OFF | Correct one-time actions in Asia/Manila | PASS (scheduling_tests.md) | PENDING HARDWARE TEST |
 | 11 | Welcome Home / Goodnight | Correct ON/OFF actions | PASS (scenes_tests.md) | PENDING HARDWARE TEST |
 | 12 | DARK/BRIGHT automation | DARK turns plug ON, BRIGHT turns it OFF; both rules enabled | PASS (automation_tests.md) | PENDING HARDWARE TEST |
-| 13 | Smart Plug OTA 1.0.0 to 1.0.1 | Matching image installed, reboot, reconnect, job successful | None | PENDING HARDWARE TEST |
-| 14 | Multisensor OTA 1.0.0 to 1.0.1 | Matching image installed, reboot, sensors and display work | None | PENDING HARDWARE TEST |
+| 13 | Smart Plug OTA update | Firmware received wirelessly through RainMaker; reboot reports new firmware version | User confirmed all listed checks passed; exact versions/logs not supplied | PASS (user-confirmed) |
+| 14 | Multisensor OTA update | Firmware received wirelessly through RainMaker; reboot reports new firmware version | User confirmed all listed checks passed; exact versions/logs not supplied | PASS (user-confirmed) |
 | 15 | Wrong-project / same-version image rejection | Job rejected; running firmware unchanged; only in authorized controlled test environment | None | PENDING HARDWARE TEST |
 | 16 | Rollback / USB recovery | Known-good firmware recovered; no loss of provisioning during normal recovery | None | PENDING HARDWARE TEST |
 | 17 | Post-OTA regression | Repeat tests 2–12 on upgraded versions | None | PENDING HARDWARE TEST |

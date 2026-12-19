@@ -37,9 +37,10 @@ does not show the full build and execution of both suites. It corroborates
 the recorded nine passing cases and retains the scope limits below.
 The final seconds also show a successful firmware upload and data
 verification, but do not establish restoration of both applications.
-**OTA verification remains PENDING.** The serial upload shown is not
-evidence of a RainMaker over-the-air update, version confirmation after
-reboot or rollback on either node. See the [OTA guide](ota_guide.md).
+**OTA update verification: PASSED (user-confirmed).** Separately from this
+video, the user confirmed wireless firmware delivery through RainMaker,
+reboot and reporting of the new firmware version on both nodes.
+Rollback/recovery verification remains outstanding. See the [OTA guide](ota_guide.md).
 See the [static analysis video notes](static_analysis_results.md#video-evidence)
 for the Cppcheck portion of the same recording.
 
@@ -98,4 +99,6 @@ Application restoration after testing is not established by these logs.
 To restore the normal applications, close serial monitors and upload the
 corresponding application from main using the confirmed board ports.
 Physical relay behavior, sensor communication, OLED appearance, cloud
-automation, Alexa and OTA require their own functional test evidence.
+automation and Alexa require their own functional test evidence. OTA
+delivery and reboot/version verification are separately user-confirmed
+as passed; rollback/recovery still needs verification.

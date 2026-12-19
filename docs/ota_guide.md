@@ -1,11 +1,14 @@
 # Native ESP RainMaker OTA guide
 
-**OTA hardware verification: PENDING.** The
-[unit testing and static analysis recording](videos/unit-testing-static-analysis-2026-12-14.mp4)
-documents Unity and Cppcheck results and shows a serial firmware upload.
-It does not establish a successful RainMaker wireless update, the version
-after an OTA reboot or rollback for either node. Record those results
-separately using the procedure below.
+**OTA update verification: PASSED (user-confirmed).** The user confirmed
+that both ESP32 nodes received firmware wirelessly through RainMaker,
+rebooted and reported the new firmware version. Exact tested versions,
+OTA job identifiers and supporting logs were not supplied.
+
+The [unit testing and static analysis recording](videos/unit-testing-static-analysis-2026-12-14.mp4)
+documents Unity and Cppcheck results and a serial upload; the OTA result
+comes from the user's separate confirmation. Rollback/recovery verification
+remains outstanding.
 
 Both firmware projects register topic-based OTA after node initialization and before starting the RainMaker agent. RainMaker 1.16.0 declares `esp_rmaker_ota_enable_default(void)` in esp_rmaker_core.h; the implementation selects OTA_USING_TOPICS. See the [component version](https://components.espressif.com/components/espressif/esp_rainmaker/versions/1.16.0) and [RainMaker documentation](https://docs.rainmaker.espressif.com/).
 
@@ -51,4 +54,4 @@ pio run -d firmware/multisensor -t upload
 
 Do not erase all flash as a routine recovery step; that can destroy provisioning or factory data. Verify relay startup safety and all existing features after recovery.
 
-Status: OTA code and configuration implemented; compilation, effective configuration, binary sizes, dashboard permissions and physical OTA/rollback results remain unverified.
+Status: OTA implemented; wireless delivery, reboot and reporting of the new firmware version PASSED on both nodes, as confirmed by the user. Application build and size evidence is recorded in the [README](../README.md#application-builds). Rollback/recovery testing remains outstanding.
