@@ -1,4 +1,4 @@
-# Project completion status
+# HomeSync: ESP32 Smart Home Automation — Project completion status
 
 ## Scope
 

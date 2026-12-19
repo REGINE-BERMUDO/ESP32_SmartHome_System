@@ -1,11 +1,11 @@
-# README artwork
+# HomeSync README artwork
 
-The [banner](readme-banner.png) adapts the [silver-house illustration](https://github.com/REGINE-BERMUDO/ESP32_Smart_Home/blob/15363203c2295196f7eedfbf693ab892f6c9d58f/docs/assets/readme-banner.png) for the two ESP RainMaker nodes. It is a presentation graphic. The [connection diagram](connections.svg) follows the project's [hardware record](../hardware_setup.md).
+The [banner](readme-banner.png) adapts the [silver-house illustration](https://github.com/REGINE-BERMUDO/ESP32_Smart_Home/blob/15363203c2295196f7eedfbf693ab892f6c9d58f/docs/assets/readme-banner.png) for HomeSync: ESP32 Smart Home Automation and its two ESP RainMaker nodes. It is a presentation graphic. The [connection diagram](connections.svg) follows the project's [hardware record](../hardware_setup.md).
 
 <details>
 <summary>Banner edit prompt for the built-in image generation tool</summary>
 
-> Edit the supplied silver-house GitHub banner. Keep the 3:1 composition, black background, silver ribbons, glass house, reflections, type hierarchy and left alignment. Keep “ESP32 Smart Home” as the title. Replace the second line with “Two nodes. One connected home.” and the third with “ESP RainMaker · Climate monitoring · Light automation”. Use only those three lines.
+> Edit target: supplied GitHub banner. Use-case: text-localization. Preserve 3:1 landscape composition, black background, silver ribbons, glass house on right, reflections and left-aligned white typography. Replace text with exactly these four lines: largest title 'HomeSync:'; subtitle 'ESP32 Smart Home Automation'; smaller tagline 'Two nodes. One connected home.'; smallest line 'ESP RainMaker · Climate monitoring · Light automation'. Keep all text on left with ample margins, no overlap with house. Preserve existing artwork as closely as possible. Save the resulting image for use as this repository's README banner.
 
 </details>
 

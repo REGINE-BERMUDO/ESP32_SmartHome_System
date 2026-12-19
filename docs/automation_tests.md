@@ -1,4 +1,4 @@
-# Smart Home Automation Tests
+# HomeSync Automation Tests
 
 ## Test 01 — Dark Detection
 
@@ -97,7 +97,7 @@ Both automation rules were enabled simultaneously. The Multisensor successfully 
 
 ## Overall Automation Validation
 
-The Smart Home Automation System successfully integrated two independent ESP32 nodes using cloud-based parameter automation. Both DARK and BRIGHT conditions triggered their corresponding power actions without additional firmware modifications or continuous light sensor polling.
+HomeSync successfully integrated two independent ESP32 nodes using cloud-based parameter automation. Both DARK and BRIGHT conditions triggered their corresponding power actions without additional firmware modifications or continuous light sensor polling.
 
 Temperature and humidity reporting remained operational during the automation test.
 

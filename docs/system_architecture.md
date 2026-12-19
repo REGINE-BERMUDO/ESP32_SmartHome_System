@@ -1,6 +1,6 @@
-# System architecture
+# HomeSync: ESP32 Smart Home Automation — System architecture
 
-The BCA152 project connects two independent ESP32 DevKit V1 nodes through ESP RainMaker. The goal is remote plug control and environmental monitoring with light-triggered automation, without continuous LDR polling.
+HomeSync connects two independent ESP32 DevKit V1 nodes through ESP RainMaker. The goal is remote plug control and environmental monitoring with light-triggered automation, without continuous LDR polling.
 
 ```mermaid
 flowchart LR

@@ -1,8 +1,8 @@
 <div align="center">
 
-![ESP32 Smart Home — Two nodes. One connected home.](docs/assets/readme-banner.png)
+![HomeSync: ESP32 Smart Home Automation — Two nodes. One connected home.](docs/assets/readme-banner.png)
 
-# ESP32 Smart Home Automation System
+# HomeSync: ESP32 Smart Home Automation
 
 **Monitor the room and switch a plug automatically at dusk.**
 
@@ -22,7 +22,7 @@
 
 With both RainMaker rules enabled, cover the light sensor and the Smart Plug turns on. Uncover it and the plug turns off.
 
-This BCA152 project connects two ESP32 DevKit V1 boards through **ESP RainMaker**. The Multisensor measures room conditions and shows them on an OLED. The Smart Plug drives a relay and accepts commands from a phone, a schedule, a scene or a light automation.
+HomeSync is a BCA152 project that connects two ESP32 DevKit V1 boards through **ESP RainMaker**. The Multisensor measures room conditions and shows them on an OLED. The Smart Plug drives a relay and accepts commands from a phone, a schedule, a scene or a light automation.
 
 ### Motivation
 
@@ -541,8 +541,8 @@ See [troubleshooting](docs/troubleshooting.md) for provisioning, scheduling, fir
 
 <div align="center">
 
-**ESP32 Smart Home Automation System** · BCA152 · ESP RainMaker
+**HomeSync: ESP32 Smart Home Automation** · BCA152 · ESP RainMaker
 
-[Back to top](#esp32-smart-home-automation-system)
+[Back to top](#homesync-esp32-smart-home-automation)
 
 </div>
