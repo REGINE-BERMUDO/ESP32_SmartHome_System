@@ -236,6 +236,24 @@ Enable both light rules. To test scheduling separately, set two one-time actions
 
 ## Amazon Alexa integration
 
+### Alexa voice demonstration video
+
+**[Watch or download the Alexa voice demonstration](docs/videos/alexa-voice-demo-2026-12-14.mp4)** · MP4 · approximately 38 seconds.
+
+The recording shows the Alexa app beside the two ESP32 boards, OLED and
+relay module. The app displays plug commands and a temperature response
+while the hardware remains in view.
+
+| Video timestamp | Demonstration |
+| --- | --- |
+| 00:08–00:12 | “Turn on the plug” appears in Alexa; the app replies “Got it” and the relay indicator lights up. |
+| 00:20–00:24 | “Read the temperature for multi-sensor” appears; Alexa displays 23.4 °C while the OLED shows 23.6 °C. |
+| 00:32–00:36 | “Turn off the plug” appears; the relay indicator is off by the close-up at 00:36. |
+
+See the [Alexa video evidence notes](docs/alexa_voice_control.md#video-evidence)
+for the recorded scope. The temperature values are separate cloud and
+OLED observations; the clip does not establish synchronized samples.
+
 We retained RainMaker as the connection between Alexa and
 the two ESP32 boards. The RainMaker skill handles plug control and standard
 temperature discovery. We also implemented a private custom skill,
@@ -262,9 +280,9 @@ parameter while preserving Humidity and Light Status.
 
 | Intended command | Integration | Verification |
 | --- | --- | --- |
-| “Alexa, turn on Plug.” | Existing ESP RainMaker skill | Voice execution not recorded |
-| “Alexa, turn off Plug.” | Existing ESP RainMaker skill | Voice execution not recorded |
-| “Alexa, what is the temperature of Multisensor?” | Standard temperature-sensor discovery through RainMaker | Voice execution not recorded |
+| “Alexa, turn on Plug.” | Existing ESP RainMaker skill | App command, acknowledgement and relay indicator ON recorded in the video above |
+| “Alexa, turn off Plug.” | Existing ESP RainMaker skill | App command and relay indicator OFF recorded in the video above |
+| “Alexa, what is the temperature of Multisensor?” | Standard temperature-sensor discovery through RainMaker | Temperature response recorded for “Read the temperature for multi-sensor”; exact wording here not demonstrated |
 | “Alexa, ask lab climate for the humidity.” | Private Lab Climate custom skill | Handler tested locally; deployment pending |
 | “Alexa, ask lab climate for temperature and humidity.” | Private Lab Climate custom skill | Handler tested locally; deployment pending |
 
@@ -340,8 +358,10 @@ responses, Celsius and humidity cards, stale data, cloud failures and
 account restrictions. The AWS deployment template passed local validation.
 These checks used simulated cloud responses.
 
-AWS deployment, real credential access and spoken responses on an actual
-Alexa device have not been verified. These results are separate from the
+The video above documents live Alexa app plug commands and a temperature
+response. It does not establish deployment of the separate Lab Climate
+Lambda skill or humidity queries. Those cloud deployment checks remain
+unverified. These results are separate from the
 [nine on-board Unity cases](docs/unit_testing.md), which test climate
 validation and relay-level mapping.
 
