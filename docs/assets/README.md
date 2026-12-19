@@ -1,6 +1,6 @@
 # HomeSync README artwork
 
-The [banner](readme-banner.png) was redesigned with the built-in imagegen tool for HomeSync: ESP32 Smart Home Automation. It combines a navy-to-teal background, a dimensional house and temperature/power accents representing the two ESP RainMaker nodes. It is a presentation graphic. The [connection diagram](connections.svg) follows the project hardware record in [hardware_setup.md](../hardware_setup.md).
+The [banner](homesync-banner.png) was redesigned with the built-in imagegen tool for HomeSync: ESP32 Smart Home Automation. It combines a navy-to-teal background, a dimensional house and temperature/power accents representing the two ESP RainMaker nodes. It is a presentation graphic. The [connection diagram](connections.svg) follows the project hardware record in [hardware_setup.md](../hardware_setup.md).
 
 <details>
 <summary>Banner edit prompt for the built-in image generation tool</summary>

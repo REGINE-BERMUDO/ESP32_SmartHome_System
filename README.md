@@ -1,6 +1,6 @@
 <div align="center">
 
-![HomeSync: ESP32 Smart Home Automation — Two nodes. One connected home.](docs/assets/readme-banner.png)
+![HomeSync: ESP32 Smart Home Automation — Two nodes. One connected home.](docs/assets/homesync-banner.png)
 
 # HomeSync: ESP32 Smart Home Automation
 
