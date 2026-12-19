@@ -39,6 +39,10 @@ the beginning, followed by the corrected `pio check` and its successful result.
 The later [Unity results](unit_testing.md#video-evidence) are separate from
 the static analysis checks.
 
+**OTA verification remains PENDING.** Neither a passing Cppcheck scan
+nor the serial upload shown in this recording verifies wireless update
+delivery or rollback. See the [OTA guide](ota_guide.md).
+
 ## Findings reported by each scan
 
 | Source | Line | ID | Message |

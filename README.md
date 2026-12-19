@@ -394,6 +394,10 @@ The recording shows terminal results being reviewed. See the
 [static analysis notes](docs/static_analysis_results.md#video-evidence)
 for the timestamps, source context and verification scope.
 
+**OTA verification: PENDING.** This video documents Unity and Cppcheck
+results. The serial upload shown at the end does not verify a RainMaker
+over-the-air update or rollback. See the [OTA status](#ota).
+
 ### Application builds
 
 Both applications compiled and linked on December 13, 2026, from [`920f0ea`](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/commit/920f0eaa439acaca2a05e53093fe05a9571d6bc9). Each binary fits within one 1,900,544-byte OTA slot. These results replace the pending build status in the earlier setup and testing notes.
@@ -469,6 +473,11 @@ The following results come from **December 11, 2026**, before the OTA changes. T
 <a id="ota"></a>
 
 ### OTA and current hardware checks
+
+**Status: PENDING hardware verification.** OTA support is implemented;
+successful wireless updates, the version after reboot and rollback still
+need recorded results for both nodes. The testing video above does not
+complete these checks.
 
 Both the [Smart Plug](firmware/smart_plug/partitions.csv) and [Multisensor](firmware/multisensor/partitions.csv) partition tables reserve two `0x1D0000` application slots. Check the project name and version of `firmware/<project>/.pio/build/esp32dev/firmware.bin` before deploying an update.
 

@@ -37,6 +37,9 @@ does not show the full build and execution of both suites. It corroborates
 the recorded nine passing cases and retains the scope limits below.
 The final seconds also show a successful firmware upload and data
 verification, but do not establish restoration of both applications.
+**OTA verification remains PENDING.** The serial upload shown is not
+evidence of a RainMaker over-the-air update, version confirmation after
+reboot or rollback on either node. See the [OTA guide](ota_guide.md).
 See the [static analysis video notes](static_analysis_results.md#video-evidence)
 for the Cppcheck portion of the same recording.
 
