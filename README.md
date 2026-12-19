@@ -174,8 +174,8 @@ GPIO34 is [input-only and has no internal pull resistors](https://docs.espressif
 Install PlatformIO Core or the PlatformIO extension for VS Code. For the physical demo, have the ESP RainMaker mobile app, Bluetooth and a 2.4 GHz Wi-Fi network with internet access ready.
 
 ```powershell
-git clone https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System.git
-cd ESP32_SmartHome_System
+git clone https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation.git
+cd HomeSync-ESP32-Smart-Home-Automation
 pio --version
 ```
 
@@ -401,7 +401,7 @@ upload. See the [OTA status](#ota).
 
 ### Application builds
 
-Both applications compiled and linked on December 13, 2026, from [`920f0ea`](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/commit/920f0eaa439acaca2a05e53093fe05a9571d6bc9). Each binary fits within one 1,900,544-byte OTA slot. These results replace the pending build status in the earlier setup and testing notes.
+Both applications compiled and linked on December 13, 2026, from [`920f0ea`](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/commit/920f0eaa439acaca2a05e53093fe05a9571d6bc9). Each binary fits within one 1,900,544-byte OTA slot. These results replace the pending build status in the earlier setup and testing notes.
 
 | Project | Version | RAM used | `firmware.bin` | Slot space left | Build |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -416,8 +416,8 @@ The Unity suites are preserved on `test/static-analysis-and-unit-testing`. All *
 
 | Suite | Cases | Expected behavior |
 | --- | ---: | --- |
-| [Multisensor](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/multisensor/test/test_climate/test_main.cpp) | 7 | [`validClimate`](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/multisensor/include/Climate.hpp) accepts 0–50 °C and 20–90% RH inclusive. The cases cover a typical reading, both limits and four out-of-range inputs. |
-| [Smart Plug](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/smart_plug/test/test_relay/test_main.cpp) | 2 | [`relayLevel`](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/smart_plug/include/Relay.hpp) returns 0 for ON and 1 for OFF. |
+| [Multisensor](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/multisensor/test/test_climate/test_main.cpp) | 7 | [`validClimate`](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/multisensor/include/Climate.hpp) accepts 0–50 °C and 20–90% RH inclusive. The cases cover a typical reading, both limits and four out-of-range inputs. |
+| [Smart Plug](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/smart_plug/test/test_relay/test_main.cpp) | 2 | [`relayLevel`](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/firmware/smart_plug/include/Relay.hpp) returns 0 for ON and 1 for OFF. |
 
 <details>
 <summary><strong>Rebuild the test suites or run them on hardware</strong></summary>
@@ -436,7 +436,7 @@ pio test -d firmware/multisensor
 pio test -d firmware/smart_plug
 ```
 
-The [unit test record](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/docs/unit_testing.md) lists every input and expected result, along with the separate compile-time checks.
+The [unit test record](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/docs/unit_testing.md) lists every input and expected result, along with the separate compile-time checks.
 
 </details>
 
@@ -450,7 +450,7 @@ Both Cppcheck 2.11 scans on `920f0ea` passed. Each scan covered its application�
 | --- | --- | --- |
 | `constVariablePointer` · Low | [AppNode.cpp, line 74](components/ch9_common/src/AppNode.cpp#L74) | The function checks `name_param` for null and passes it to a RainMaker API that accepts a pointer to const. Declaring the pointed-to value const would express that intent. The suggestion remains open. |
 
-The [earlier scan](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/docs/static_analysis.md) recorded zero findings at `f157069`. Its notes also explain why both projects exclude package headers with `check_skip_packages = yes`. Cppcheck could not parse the Xtensa GCC header `bits/c++config.h`. Excluding it limits visibility into package definitions.
+The [earlier scan](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/blob/5f950778ad7f0b8e0403bd6935da1fffd255d204/docs/static_analysis.md) recorded zero findings at `f157069`. Its notes also explain why both projects exclude package headers with `check_skip_packages = yes`. Cppcheck could not parse the Xtensa GCC header `bits/c++config.h`. Excluding it limits visibility into package definitions.
 
 ```powershell
 pio check -d firmware/multisensor -v
@@ -512,7 +512,7 @@ Remaining hardware checks cover startup with the relay off, reconnect behavior, 
 ### Repository structure
 
 ```text
-ESP32_SmartHome_System/
+HomeSync-ESP32-Smart-Home-Automation/
 ├── components/ch9_common/       Shared AppDriver and AppNode classes
 │   ├── include/
 │   └── src/
@@ -526,7 +526,7 @@ ESP32_SmartHome_System/
 └── README.md
 ```
 
-[Source on GitHub](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System) · [Development history](https://github.com/REGINE-BERMUDO/ESP32_SmartHome_System/commits/main/) · [Architecture notes](docs/system_architecture.md) · [Original project status](docs/project_completion.md)
+[Source on GitHub](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation) · [Development history](https://github.com/REGINE-BERMUDO/HomeSync-ESP32-Smart-Home-Automation/commits/main/) · [Architecture notes](docs/system_architecture.md) · [Original project status](docs/project_completion.md)
 
 ## <img src="docs/assets/icons/troubleshooting.svg" width="26" height="26" alt=""> Troubleshooting
 
