@@ -369,6 +369,25 @@ validation and relay-level mapping.
 
 ## <img src="docs/assets/icons/records.svg" width="26" height="26" alt=""> Demonstration
 
+### ESP RainMaker automation demonstration video
+
+**[Watch or download the ESP RainMaker demonstration](docs/videos/rainmaker-automation-demo-2026-12-14.mp4)** · MP4 · approximately 22 seconds.
+
+The recording shows the RainMaker app, both ESP32 boards, the OLED and
+relay module together. Covering and uncovering the light sensor triggers
+the Dark Detection and Light Detection automations.
+
+| Video timestamp | Demonstration |
+| --- | --- |
+| 00:00 | RainMaker lists Plug and Multisensor beside the powered hardware. |
+| Around 00:05 | With the sensor covered, the OLED shows DARK; RainMaker reports Dark Detection successfully executed, the Plug tile is ON and the relay indicator is lit. |
+| Around 00:07 | With the sensor uncovered, the OLED shows BRIGHT; RainMaker reports Light Detection successfully executed, the Plug tile is OFF and the relay indicator is off. |
+| 00:17–00:20 | OLED close-ups show DARK changing to BRIGHT while temperature and humidity remain displayed. |
+
+See the [automation video evidence notes](docs/automation_tests.md#video-evidence)
+for the recording's context. The relay indicator shows the commanded
+state; contact movement or a connected load is not visible.
+
 ### From daylight to darkness and back
 
 1. Shine light on the LDR. Adjust its threshold until the OLED shows `BRIGHT`. Set the plug to OFF.

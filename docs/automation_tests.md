@@ -1,5 +1,26 @@
 # HomeSync Automation Tests
 
+## Video evidence
+
+**[Watch or download the ESP RainMaker automation demonstration](videos/rainmaker-automation-demo-2026-12-14.mp4)** · MP4 · approximately 22 seconds.
+
+Original supplied file: `PXL_20261214_181900253~2.mp4`. This recording is
+additional visual evidence; the December 11 procedures and serial logs
+below retain their original dates and scope.
+
+| Video timestamp | Visible evidence |
+| --- | --- |
+| 00:00 | RainMaker My Devices lists Plug and Multisensor alongside the two powered ESP32 boards, OLED and relay module. |
+| Around 00:05 | The sensor is covered; the OLED reads DARK, a Dark Detection success notification appears, the Plug tile shows ON and the relay indicator is illuminated. |
+| Around 00:07 | The sensor is uncovered; the OLED reads BRIGHT, a Light Detection success notification appears, the Plug tile shows OFF and the relay indicator is off. |
+| 00:17–00:20 | Close-ups show DARK changing to BRIGHT; temperature and humidity remain visible on the OLED. |
+
+Repeated cover/uncover actions show both automation directions. Notification
+banners can remain on screen after another light change, so a banner alone
+should not be treated as the instantaneous sensor state. The recording
+does not include synchronized serial logs, an exact firmware revision,
+relay contact measurements or a connected load test.
+
 ## Test 01 — Dark Detection
 
 - Date: December 11, 2026
